@@ -240,6 +240,17 @@ function renderMisterPanel(){
   });
 }
 
+// clic su una categoria: con tutte attive resta solo quella; poi ogni clic accende o
+// spegne una categoria; se si spengono tutte, tornano tutte attive
+function scegliCategoria(box, c){
+  const chips = [...box.querySelectorAll(".chip[data-cat]")], tutte = chips.map(b=> b.dataset.cat);
+  if(tutte.every(k=> state.cats[k])) tutte.forEach(k=> state.cats[k] = (k===c));
+  else {
+    state.cats[c] = !state.cats[c];
+    if(!tutte.some(k=> state.cats[k])) tutte.forEach(k=> state.cats[k] = true);
+  }
+  chips.forEach(b=> b.setAttribute("aria-pressed", String(!!state.cats[b.dataset.cat])));
+}
 function buildControls(){
   const box = document.getElementById("controls");
   let html = `<button class="chip mister-btn" data-role="mister" aria-pressed="false">📋 Mister</button><span class="sep"></span>`;
@@ -249,10 +260,12 @@ function buildControls(){
   box.innerHTML = html;
   box.addEventListener("click", e=>{
     const btn = e.target.closest(".chip"); if(!btn) return;
-    const on = btn.getAttribute("aria-pressed")==="true";
-    btn.setAttribute("aria-pressed", String(!on));
-    if(btn.dataset.role==="mister"){ state.mister = !on; document.body.classList.toggle("mister", state.mister); }
-    else state.cats[btn.dataset.cat] = !on;
+    if(btn.dataset.role==="mister"){
+      state.mister = btn.getAttribute("aria-pressed")!=="true";
+      btn.setAttribute("aria-pressed", String(state.mister));
+      document.body.classList.toggle("mister", state.mister);
+    }
+    else scegliCategoria(box, btn.dataset.cat);
     updateView();
   });
 

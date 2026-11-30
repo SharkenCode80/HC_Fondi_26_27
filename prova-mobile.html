@@ -166,6 +166,17 @@ function openSheet(i){
 }
 
 // ---------- filtri ----------
+// clic su una categoria: con tutte attive resta solo quella; poi ogni clic accende o
+// spegne una categoria; se si spengono tutte, tornano tutte attive
+function scegliCategoria(box, c){
+  const chips = [...box.querySelectorAll(".chip[data-cat]")], tutte = chips.map(b=> b.dataset.cat);
+  if(tutte.every(k=> state.cats[k])) tutte.forEach(k=> state.cats[k] = (k===c));
+  else {
+    state.cats[c] = !state.cats[c];
+    if(!tutte.some(k=> state.cats[k])) tutte.forEach(k=> state.cats[k] = true);
+  }
+  chips.forEach(b=> b.setAttribute("aria-pressed", String(!!state.cats[b.dataset.cat])));
+}
 function buildControls(){
   const months = [...new Set(D.map(monthKey))];
   const mbox = document.getElementById("months");
@@ -181,9 +192,7 @@ function buildControls(){
     `<button type="button" class="chip" data-cat="${c}" aria-pressed="true"><span class="dot ${c}"></span>${esc(CAT[c])}</button>`).join("");
   cbox.addEventListener("click", e=>{
     const b = e.target.closest(".chip"); if(!b) return;
-    const on = b.getAttribute("aria-pressed")==="true";
-    b.setAttribute("aria-pressed", String(!on));
-    state.cats[b.dataset.cat] = !on;
+    scegliCategoria(cbox, b.dataset.cat);
     render();
   });
 }
