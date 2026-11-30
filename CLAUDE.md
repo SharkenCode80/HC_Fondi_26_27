@@ -21,6 +21,11 @@ Testi, commenti e messaggi di commit in **italiano**.
   usata: i calendari Google pubblici sono "Da URL", ID in `js/calendari-google.js`).
 - `verifica_figh.py`: confronto con il sito FIGH (Area 7, U14 F compresa) e caricamento dei risultati.
   U14 F a concentramento: ordine squadre = FIGH, `gir` = solo il luogo.
+- Servizio risultati (in preparazione, non ancora in linea): `cloudflare/` (Worker + D1,
+  `PROTOCOLLO.md`, `README.md`). Lettura pubblica, scrittura solo dall'app Android
+  (repo privato `HC_Fondi_risultati-app-android`, telefoni attivati con codice + impronta),
+  registro di ogni operazione. Pagine: `SERVIZIO` in `js/aggiornamento.js` (vuoto =
+  risultati.json). Archivio orario: `archivia_risultati.py` + `.github/workflows/archivia-risultati.yml`.
 - Stile: `css/base.css` + un tema `css/tema-*.css` (attivo: `tema-rossoblu`), `css/mobile.css`,
   `css/sincronizza.css`. Nessuno stile dentro le pagine HTML.
 
@@ -33,12 +38,16 @@ python3 aggiorna_id.py             # id mancanti, righe DA_INIZIARE nuove in ris
 python3 aggiorna_versione.py X.Y.Z # dopo modifiche a css/ o js/: "?v=" nelle pagine e nei temi
 python3 -m unittest test_sincronizza test_verifica_figh test_id test_pagine
 python3 -m http.server 8000        # prova in locale (http://localhost:8000)
+python3 gestione_risultati.py ...  # servizio risultati: utenti, codici, revoche, registro, importa
+python3 archivia_risultati.py      # servizio -> risultati.json + .ics (RISULTATI_API)
+(cd cloudflare && node test/prova_locale.mjs)   # con "wrangler dev --local" avviato
 ```
 Solo libreria standard di Python (3.9), tranne `sincronizza_google.py` (`requirements.txt`) e
 `converti_excel.py` (`openpyxl`, oggi non installato nel Python di sistema).
 
 ## Regole
-- **Mai committare**: la cartella `Documenti/` (Excel, backup, PDF FIGH), `STATO_LAVORI.md`,
+- **Mai committare**: `cloudflare/.dev.vars`, `cloudflare/.wrangler/`, il token amministratore
+  (`~/.config/hcf-risultati/config.json`), la cartella `Documenti/` (Excel, backup, PDF FIGH, registro), `STATO_LAVORI.md`,
   `TestCalendario1.jpeg`, `mockup/`, i file `*-FIGH.json`, chiavi/token Google. Non stampare mai segreti.
 - Mai pubblicare iframe personalizzati o ID di calendari Google privati: solo gli ID
   `…@import.calendar.google.com` pubblici già in `js/calendari-google.js`.

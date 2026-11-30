@@ -1,0 +1,22 @@
+# Servizio risultati HC Fondi (Cloudflare Worker + D1). Vedi README.md in questa cartella.
+name = "hcf-risultati"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+CALENDARIO_URL = "https://sharkencode80.github.io/HC_Fondi_26_27/calendario.json"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hcf-risultati"
+# creato il 30/11/2026 con: npx wrangler d1 create hcf-risultati
+database_id = "f5c594fe-8673-435c-9d0a-d0ce479dd8bc"
+
+# ogni giorno alle 03:17 UTC: IP tolti dal registro dopo 90 giorni
+[triggers]
+crons = ["17 3 * * *"]
+
+[observability]
+enabled = true

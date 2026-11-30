@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<title>HC Fondi Campionati 26-27</title>
+<!-- sceglie in automatico la versione completa o cellulare (vedi js/vista.js) -->
+<script src="js/vista.js?v=2.7.0" data-full="prova.html" data-mobile="prova-mobile.html"></script>
+<script src="js/sincronizza-aiuto.js?v=2.7.0" defer></script>
+<script src="js/dettagli.js?v=2.7.0"></script>
+<script src="js/aggiornamento.js?v=2.7.0" data-servizio="https://hcf-risultati.hcfondi.workers.dev"></script>
+<!-- ===== STILE =====
+     1) il tema (lo stesso di index.html): css/tema-classico.css, tema-scuro,
+        tema-arancio, tema-minimal, tema-compatto, tema-rossoblu
+     2) css/mobile.css: layout agenda per cellulare (sempre DOPO il tema)
+-->
+<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.7.0" id="tema">
+<link rel="stylesheet" href="css/mobile.css?v=2.7.0">
+</head>
+<body class="mobile">
+<p class="avviso-prova">🧪 PAGINA DI PROVA — risultati dal servizio Cloudflare, non ufficiali. Sito ufficiale: <a href="index.html">tabellone</a></p>
+
+<header class="mbar">
+  <p class="eyebrow" id="ev-eyebrow">HC Fondi</p>
+  <div class="ab-top">
+    <h1 id="ev-title">HC Fondi Campionati 26-27</h1>
+    <span class="sincronizza-wrap">
+      <a class="ab-btn" href="sincronizza.html">📅 Sincronizza</a>
+      <button type="button" class="help-btn" aria-label="Come funziona" aria-expanded="false" aria-controls="sincronizza-aiuto">?</button>
+      <div class="help-pop" id="sincronizza-aiuto" role="dialog" aria-label="Come funziona" hidden></div>
+    </span>
+  </div>
+  <nav class="mscroll" id="months" aria-label="Mese"></nav>
+  <nav class="mscroll" id="cats" aria-label="Categorie"></nav>
+</header>
+
+<main class="agenda" id="agenda"></main>
+
+<footer class="mfoot">
+  <span id="ev-foot"></span>
+  <!-- per ora nascosto: <a class="switch-view" href="calendario-google.html">🗓 Calendario Google</a> -->
+  <a class="switch-view" href="prova.html?v=full">🖥 Versione completa (tabellone)</a>
+</footer>
+
+<button class="fab hidden" id="fab" type="button">↓ Prossima</button>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sh-teams"></dialog>
+
+<script>
+// ==========================================================================
+//  Versione cellulare: stessa fonte dati di index.html
+//  (calendario.json + risultati.json nella stessa cartella).
+//  Lista per giornata; toccando una partita si apre il pannello dettagli.
+// ==========================================================================
+
+const MESI = ["","gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+
+let V={}, CAT={}, DOW={}, TEAM="HC Fondi", D=[], DAYS=[], RES={}, RES_ID={}, DUR={};
+const state = { cats:{}, month:"" };
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isOurs = name => name===TEAM || (name||"").startsWith(TEAM+" ");
+const normTeam = s => (s||"").toUpperCase().replace(/\s+/g," ").trim();
+const resKey = (d,c,h,a) => (d||"").slice(0,5)+"|"+(c||"")+"|"+normTeam(h)+"|"+normTeam(a);
+const yearOf = m => m.year;
+const dateOf = m => new Date(yearOf(m), +m.date.slice(3,5)-1, +m.date.slice(0,2));
+const dayKey = m => yearOf(m)*10000 + (+m.date.slice(3,5))*100 + (+m.date.slice(0,2));
+const monthKey = m => yearOf(m) + "-" + m.date.slice(3,5);
+const todayKey = () => { const n=new Date(); return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate(); };
+const city = v => { const s = V[v] || v || ""; const i = s.lastIndexOf(" - "); return i>=0 ? s.slice(i+3) : s; };
+
+// risultato di una partita: per "id" (risultati.json attuale, gol nell'ordine di
+// calendario.json) oppure, per le voci nel formato precedente, per data + categoria + squadre
+function resultFor(m){
+  const ri = m.id ? RES_ID[m.id] : null;
+  const r = ri ? null : RES[resKey(m.date,m.cat,m.home,m.away)];
+  const rr = (ri || r) ? null : RES[resKey(m.date,m.cat,m.away,m.home)];
+  const x = ri || r || rr;
+  if(!x || statoRisultato(x.status).codice==="DA_INIZIARE") return null;
+  return rr ? {hs:+rr.as, as:+rr.hs, status:rr.status} : {hs:+x.hs, as:+x.as, status:x.status};
+}
+// stato del risultato: "FINE" (o vuoto) = finale; PARZIALE, 1T, INTERVALLO, 2T = partita in corso
+// DA_INIZIARE = nessun risultato da mostrare (come se la partita non fosse in risultati.json)
+// (vinta/persa/pareggio e vincente in grassetto solo sul risultato finale)
+const STATI = { "FINE":"Finale", "PARZIALE":"Parziale", "1T":"I Tempo", "INTERVALLO":"Intervallo", "2T":"II Tempo" };
+const STATI_ALIAS = { "DA INIZIARE":"DA_INIZIARE", "I TEMPO":"1T", "PRIMO TEMPO":"1T", "1° TEMPO":"1T", "II TEMPO":"2T", "SECONDO TEMPO":"2T", "2° TEMPO":"2T" };
+function statoRisultato(st){
+  let s = String(st||"").trim().toUpperCase().replace(/\s+/g," ");
+  s = STATI_ALIAS[s] || s;
+  return { finale: !s || s==="FINE", codice: s, label: STATI[s] || String(st||"").trim() };
+}
+// esito dal punto di vista di HC Fondi: "w" / "l" / "d" (gare interne e risultati parziali: nessun esito)
+function outcome(m, r){
+  if(!r || !Number.isFinite(r.hs) || !Number.isFinite(r.as)) return null;
+  if(!statoRisultato(r.status).finale) return null;
+  const homeOurs = isOurs(m.home), awayOurs = isOurs(m.away);
+  if(homeOurs && awayOurs) return null;
+  const our = homeOurs ? r.hs : r.as, their = homeOurs ? r.as : r.hs;
+  return our>their ? "w" : our<their ? "l" : "d";
+}
+const OUT_LABEL = { w:"Vinta", l:"Persa", d:"Pareggio" };
+// etichetta sotto il punteggio: esito se finale, altrimenti lo stato (Parziale, I Tempo, ...)
+function resLabel(o, r){
+  if(o) return `<small>${OUT_LABEL[o]}</small>`;
+  const sr = statoRisultato(r.status);
+  return sr.finale ? "" : `<small>${esc(sr.label)}</small>`;
+}
+const resClass = (o, r) => o || (statoRisultato(r.status).finale ? "" : "live");
+
+// avversario mostrato nella card (per le gare interne: entrambe le squadre)
+function opponentHTML(m){
+  if(m.event) return esc(m.home);
+  if(isOurs(m.home) && isOurs(m.away)) return `${esc(m.home)} <span class="vs">vs</span> ${esc(m.away)}`;
+  return `<span class="vs">vs</span>${esc(isOurs(m.home) ? m.away : m.home)}`;
+}
+
+function cardHTML(m, i){
+  const home = !m.event && isOurs(m.home);
+  const r = m.event ? null : resultFor(m);
+  const o = outcome(m, r);
+  const right = r && Number.isFinite(r.hs)
+    ? `<span class="res ${resClass(o,r)}">${Dettagli.punteggio(m, r, isOurs, "–")}${resLabel(o,r)}</span>`
+    : `<span class="go" aria-hidden="true">›</span>`;
+  return `<button type="button" class="m ${m.cat}${home?" home":""}${m.event?" event":""}" data-i="${i}">
+    <span class="t">${m.time || "—"}${m.event ? "<small>evento</small>" : ""}</span>
+    <span class="top"><span class="cat">${esc(CAT[m.cat]||m.cat)}</span>${m.event ? "" :
+      `<span class="where${home?" casa":""}">${esc(m.gir)}</span>`}</span>
+    <span class="opp">${opponentHTML(m)}</span>
+    ${m.event ? "" : `<span class="city">${esc(city(m.venue))}</span>`}
+    ${right}
+  </button>`;
+}
+
+function render(){
+  const box = document.getElementById("agenda");
+  const list = D.map((m,i)=>[m,i]).filter(([m])=> state.cats[m.cat] && (!state.month || monthKey(m)===state.month));
+  if(!list.length){ box.innerHTML = `<p class="mempty">Nessuna partita per i filtri selezionati.</p>`; updateFab(); return; }
+
+  const today = todayKey();
+  const next = DAYS.find(k=> k >= today);
+  let html = "", cur = null;
+  list.forEach(([m,i])=>{
+    const k = dayKey(m);
+    if(k!==cur){
+      if(cur!==null) html += `</section>`;
+      cur = k;
+      const cls = k<today ? " past" : (k===next ? " next" : "");
+      const tag = k===next ? `<span class="tag">${k===today ? "Oggi" : "Prossima"}</span>` : "";
+      html += `<section class="day${cls}" data-day="${k}">
+        <h2 class="day-h"><span class="dw">${DOW[m.date]||""}</span><span class="dt">${+m.date.slice(0,2)} ${MESI[+m.date.slice(3,5)]}</span>${tag}</h2>`;
+    }
+    html += cardHTML(m, i);
+  });
+  box.innerHTML = html + `</section>`;
+  updateFab();
+}
+
+// ---------- pannello dettagli (js/dettagli.js, in comune con index.html) ----------
+function openSheet(i){
+  const m = D[i], r = m.event ? null : resultFor(m);
+  Dettagli.apri({ m, indice:i, data:dateOf(m), categoria:CAT[m.cat]||m.cat,
+    impianto:V[m.venue]||m.venue||"", durata:DUR[m.cat]||60, isOurs,
+    risultato:r, stato: r ? statoRisultato(r.status) : null });
+}
+
+// ---------- filtri ----------
+function buildControls(){
+  const months = [...new Set(D.map(monthKey))];
+  const mbox = document.getElementById("months");
+  mbox.innerHTML = `<button type="button" class="chip month" data-month="">Tutto</button>` +
+    months.map(k=>{ const [y,mm]=k.split("-"); return `<button type="button" class="chip month" data-month="${k}">${MESI[+mm]} ${y.slice(2)}</button>`; }).join("");
+  mbox.addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    setMonth(b.dataset.month); window.scrollTo({top:0});
+  });
+
+  const cbox = document.getElementById("cats");
+  cbox.innerHTML = Object.keys(CAT).filter(c=> D.some(m=>m.cat===c)).map(c=>
+    `<button type="button" class="chip" data-cat="${c}" aria-pressed="true"><span class="dot ${c}"></span>${esc(CAT[c])}</button>`).join("");
+  cbox.addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    const on = b.getAttribute("aria-pressed")==="true";
+    b.setAttribute("aria-pressed", String(!on));
+    state.cats[b.dataset.cat] = !on;
+    render();
+  });
+}
+function setMonth(k){
+  state.month = k;
+  document.querySelectorAll("#months .chip").forEach(b=>{
+    const on = b.dataset.month===k;
+    b.setAttribute("aria-pressed", String(on));
+    if(on) b.scrollIntoView({inline:"center", block:"nearest"});
+  });
+  render();
+}
+
+// ---------- "Prossima": porta alla prossima giornata ----------
+function nextSection(){ return document.querySelector(".day.next"); }
+function updateFab(){
+  const fab = document.getElementById("fab");
+  const nextK = DAYS.find(k=> k >= todayKey());
+  fab.classList.toggle("hidden", !nextK);
+}
+function goNext(){
+  const nextK = DAYS.find(k=> k >= todayKey()); if(!nextK) return;
+  const m = D.find(x=> dayKey(x)===nextK);
+  if(!nextSection() && state.month) setMonth(monthKey(m));
+  const s = nextSection();
+  if(s){
+    const top = s.getBoundingClientRect().top + window.scrollY - document.querySelector(".mbar").offsetHeight - 8;
+    window.scrollTo({top, behavior:"smooth"});
+  }
+}
+
+function applyMeta(ev, resMeta){
+  const set=(id,txt)=>{ const el=document.getElementById(id); if(el&&txt) el.textContent=txt; };
+  if(ev){ set("ev-eyebrow", ev.eyebrow); set("ev-title", ev.title); if(ev.title) document.title = ev.title; }
+  const cal = `Calendario agg. ${ev&&ev.updated||"—"}.`;
+  const ris = resMeta&&resMeta.updated ? ` Risultati agg. ${resMeta.updated}.` : "";
+  document.getElementById("ev-foot").textContent = cal + ris + " ";
+}
+
+// risultati.json: indici per id (formato attuale) e per data+categoria+squadre (precedente)
+function applyResults(data){
+  RES = {}; RES_ID = {};
+  (data && data.results || []).forEach(r=>{
+    if(r.id) RES_ID[r.id] = r;
+    else RES[resKey(r.date,r.cat,r.home,r.away)] = r;
+  });
+}
+let RES_TXT = null, EV = null;     // testo di risultati.json e dati dell'evento (js/aggiornamento.js)
+async function loadResults(){
+  try{
+    const testo = await Aggiornamento.scaricaRisultati();   // servizio o risultati.json
+    if(testo === null) return null;
+    RES_TXT = testo;
+    const data = JSON.parse(RES_TXT);
+    applyResults(data);
+    return data;
+  }catch(_){ return null; }
+}
+
+// ---------- aggiornamento automatico dei risultati (js/aggiornamento.js) ----------
+// orari delle partite (inizio e fine indicativa, in ms): servono a capire se una è in corso
+function matchWindows(){
+  return D.filter(m=> m.time && !m.event).map(m=>{
+    const [h,mi] = m.time.split(".").map(Number);
+    const s = new Date(m.year, +m.date.slice(3,5)-1, +m.date.slice(0,2), h, mi).getTime();
+    return [s, s + (DUR[m.cat]||60)*60000];
+  });
+}
+// risultati nuovi: ridisegna la lista mantenendo filtri, posizione e pannello aperto
+function redraw(data){
+  applyResults(data);
+  applyMeta(EV, data);
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+  const i = Dettagli.aperto();
+  if(i !== null) openSheet(i);
+}
+
+async function init(){
+  let caricato = false;      // true quando calendario.json è arrivato: un errore dopo è di visualizzazione
+  try{
+    const res = await fetch("calendario.json?t="+Date.now(), {cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const calTxt = await res.text();
+    const data = JSON.parse(calTxt);
+    caricato = true;
+    EV = data.event;
+    V = data.venues || {}; CAT = data.categories || {}; DOW = data.dow || {};
+    TEAM = data.fondiTeam || "HC Fondi";
+
+    // anno di ogni partita: campo "year", altrimenti dedotto dalla data di inizio stagione
+    const y0 = +(data.start||"").slice(6,10) || data.year || new Date().getFullYear();
+    const m0 = +(data.start||"").slice(3,5) || 1;
+    D = (data.matches||[]).map(m=> ({...m, year: m.year || (+m.date.slice(3,5) >= m0 ? y0 : y0+1)}))
+      .sort((a,b)=> dayKey(a)-dayKey(b) || (a.time||"").localeCompare(b.time||""));
+    DAYS = [...new Set(D.map(dayKey))];
+    Object.keys(CAT).forEach(c=> state.cats[c]=true);
+    const dur = (data.mister||{}).durate || {};
+    Object.keys(dur).forEach(c=> DUR[c] = 2*(+dur[c].tempo||0) + (+dur[c].pausa||0));
+
+    const resMeta = await loadResults();
+    applyMeta(data.event, resMeta);
+    buildControls();
+
+    // mese iniziale: quello della prossima giornata (o l'ultimo, a stagione finita)
+    const nextK = DAYS.find(k=> k >= todayKey());
+    const ref = D.find(m=> dayKey(m)===(nextK ?? DAYS[DAYS.length-1]));
+    setMonth(ref ? monthKey(ref) : "");
+    if(nextK) requestAnimationFrame(goNext);
+    Aggiornamento.avvia({ risultati:RES_TXT, calendario:calTxt, finestre:matchWindows, aggiorna:redraw });
+  }catch(err){
+    document.getElementById("agenda").innerHTML = caricato
+      ? `<p class="mempty"><b>Non è stato possibile mostrare il calendario.</b><br>
+       Ricarica la pagina: di solito succede subito dopo un aggiornamento del sito.<br><small>${esc(err.message)}</small></p>`
+      : `<p class="mempty"><b>Impossibile caricare calendario.json.</b><br>
+       Il file deve stare nella stessa cartella di questa pagina.<br><small>${esc(err.message)}</small></p>`;
+  }
+}
+
+// eventi: tocco su una card (apre il pannello dettagli), pulsante "Prossima"
+document.getElementById("agenda").addEventListener("click", e=>{
+  const c = e.target.closest(".m[data-i]"); if(c) openSheet(+c.dataset.i);
+});
+document.getElementById("fab").addEventListener("click", goNext);
+init();
+
+/* credito (offuscato, reinserito se rimosso) */
+(function(){
+  const n = new TextDecoder().decode(Uint8Array.from(atob("Y3JlYXRlZCBieSBWaW5jZW56byBGb3J0ZQ=="), c=>c.charCodeAt(0)));
+  function ensure(){
+    let el = document.getElementById("credit");
+    if(!el){ el = document.createElement("div"); el.id = "credit"; document.body.appendChild(el); }
+    if(el.textContent !== n) el.textContent = n;
+  }
+  ensure();
+  try{ new MutationObserver(ensure).observe(document.body, {childList:true, subtree:true}); }catch(_){}
+})();
+</script>
+</body>
+</html>

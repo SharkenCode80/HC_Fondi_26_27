@@ -234,6 +234,31 @@ non contano. Nei calendari `.ics` la descrizione riporta, ad esempio, "(parziale
 I risultati già pubblicati sul sito FIGH si possono caricare in automatico con
 `python3 verifica_figh.py` → **4 · Carica risultati** (vedi sotto).
 
+### Servizio risultati (Cloudflare) — in prova
+
+I risultati in tempo reale passano da un servizio Cloudflare (Worker + database D1,
+cartella [`cloudflare/`](cloudflare/README.md), protocollo in
+[`cloudflare/PROTOCOLLO.md`](cloudflare/PROTOCOLLO.md)):
+<https://hcf-risultati.hcfondi.workers.dev/v1/risultati>.
+
+- **Lettura** pubblica, senza credenziali: le pagine non contengono segreti.
+- **Scrittura** solo dall'app Android (repository privato `HC_Fondi_risultati-app-android`):
+  ogni telefono si attiva una volta con un codice personale monouso, poi firma le richieste
+  con una chiave protetta dall'impronta.
+- **Registro** di ogni operazione (chi, quando, da quale telefono, valore prima e dopo),
+  anche di quelle rifiutate; non si può modificare né cancellare.
+- **Amministrazione** dal computer: `python3 gestione_risultati.py utenti | nuovo-utente |
+  codice | disattiva | riattiva | revoca | registro | esporta-registro | importa | risultati`
+  (token in `~/.config/hcf-risultati/config.json`, mai nel repository).
+- **Pagina di prova**: `prova.html` / `prova-mobile.html` (fascia gialla, noindex), generate
+  con `python3 genera_prova.py [indirizzo]` da index.html e mobile.html: rigenerarle dopo
+  ogni modifica alle due pagine. Le pagine ufficiali leggono ancora `risultati.json`; per
+  passarle al servizio basta `SERVIZIO_PREDEFINITO` in `js/aggiornamento.js`.
+- **Archivio**: `archivia_risultati.py` (GitHub Action ogni ora) copia i risultati in
+  `risultati.json` e rigenera i `.ics`, solo a partite finite. Si attiva impostando la
+  variabile `RISULTATI_API` del repository: **non durante le prove**, altrimenti i
+  risultati di prova finirebbero in `risultati.json`.
+
 ### Controllo con il sito FIGH (`verifica_figh.py`)
 
 Confronta `calendario.json` e `risultati.json` con le partite pubblicate dalla FIGH

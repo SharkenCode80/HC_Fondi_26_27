@@ -24,10 +24,25 @@
    })
    I file si scaricano con "?t=..." e senza cache, così arriva sempre l'ultima
    versione pubblicata anche se GitHub Pages ne tiene una copia per 10 minuti.
+
+   Servizio risultati (Cloudflare, cartella cloudflare/): se SERVIZIO (attributo
+   data-servizio del tag <script> o costante SERVIZIO_PREDEFINITO) non è vuoto
+   i risultati si leggono da lì (lettura pubblica, nessuna credenziale nella
+   pagina) e durante le partite si controlla ogni 15 secondi; se il servizio non
+   risponde si usa risultati.json di GitHub Pages, come prima.
+   Aggiornamento.scaricaRisultati() -> Promise(testo JSON o null), usata anche
+   dalle pagine per il primo caricamento.
    ========================================================================== */
 (function(){
+  // indirizzo del servizio risultati, es. "https://hcf-risultati.<account>.workers.dev":
+  // attributo data-servizio sul tag <script> (pagine di prova), altrimenti questa costante
+  // (vuoto = solo risultati.json di GitHub Pages)
+  var SERVIZIO_PREDEFINITO = "";
+  var tag = document.currentScript;
+  var SERVIZIO = ((tag && tag.getAttribute("data-servizio")) || SERVIZIO_PREDEFINITO).replace(/\/+$/, "");
   var MINUTO = 60 * 1000;
-  var VELOCE = MINUTO;            // durante le partite
+  var VELOCE = SERVIZIO ? 15 * 1000 : MINUTO;   // durante le partite
+  var ATTESA_SERVIZIO = 6000;     // oltre questo tempo si passa a risultati.json
   var LENTO = 10 * MINUTO;        // il resto del tempo
   var DOPO = 20 * MINUTO;         // margine dopo la fine indicativa
   var DI_NUOVO = 30 * 1000;       // al ritorno sulla pagina: niente controllo se l'ultimo è più recente
@@ -59,6 +74,23 @@
       .then(function(r){ return r.ok ? r.text() : null; });
   }
 
+  // risultati: prima il servizio, poi (se non risponde o la risposta non va) risultati.json
+  function scaricaRisultati(){
+    var diRiserva = function(){ return scarica("risultati.json").catch(function(){ return null; }); };
+    if(!SERVIZIO) return diRiserva();
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function(){ ctrl.abort(); }, ATTESA_SERVIZIO) : null;
+    return fetch(SERVIZIO + "/v1/risultati", {cache:"no-store", signal: ctrl ? ctrl.signal : undefined})
+      .then(function(r){ return r.ok ? r.text() : null; })
+      .then(function(testo){
+        clearTimeout(t);
+        if(testo === null) return diRiserva();
+        var dati = JSON.parse(testo);
+        return Array.isArray(dati.results) && dati.results.length ? testo : diRiserva();
+      })
+      .catch(function(){ clearTimeout(t); return diRiserva(); });
+  }
+
   function controlla(){
     if(occupato || !opt) return;
     occupato = true;
@@ -66,7 +98,7 @@
     var conCalendario = !inPartita(ora) || ora - ultimoCal >= LENTO;
     // cambio di giorno: "OGGI" / "Prossima" e mese iniziale vanno ricalcolati
     if(giorno !== oggi()){ location.reload(); return; }
-    scarica("risultati.json").then(function(testo){
+    scaricaRisultati().then(function(testo){
       ultimoRis = Date.now();
       if(testo !== null && testo !== opt.risultati){
         var dati = JSON.parse(testo);                 // JSON non valido: si riprova al giro dopo
@@ -101,5 +133,5 @@
     pianifica();
   }
 
-  window.Aggiornamento = { avvia: avvia, controlla: controlla };
+  window.Aggiornamento = { avvia: avvia, controlla: controlla, scaricaRisultati: scaricaRisultati };
 })();

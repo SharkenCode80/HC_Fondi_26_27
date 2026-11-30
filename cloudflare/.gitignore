@@ -1,0 +1,4 @@
+# segreti per le prove in locale (ADMIN_TOKEN): MAI nel repository
+.dev.vars
+.wrangler/
+node_modules/

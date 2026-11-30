@@ -6,17 +6,17 @@
 <meta name="theme-color" content="#0B2A5B">
 <title>HC Fondi Campionati 26-27</title>
 <!-- sceglie in automatico la versione completa o cellulare (vedi js/vista.js) -->
-<script src="js/vista.js?v=2.5.0"></script>
-<script src="js/sincronizza-aiuto.js?v=2.5.0" defer></script>
-<script src="js/dettagli.js?v=2.5.0"></script>
-<script src="js/aggiornamento.js?v=2.5.0"></script>
+<script src="js/vista.js?v=2.7.0"></script>
+<script src="js/sincronizza-aiuto.js?v=2.7.0" defer></script>
+<script src="js/dettagli.js?v=2.7.0"></script>
+<script src="js/aggiornamento.js?v=2.7.0"></script>
 <!-- ===== STILE =====
      1) il tema (lo stesso di index.html): css/tema-classico.css, tema-scuro,
         tema-arancio, tema-minimal, tema-compatto, tema-rossoblu
      2) css/mobile.css: layout agenda per cellulare (sempre DOPO il tema)
 -->
-<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.5.0" id="tema">
-<link rel="stylesheet" href="css/mobile.css?v=2.5.0">
+<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.7.0" id="tema">
+<link rel="stylesheet" href="css/mobile.css?v=2.7.0">
 </head>
 <body class="mobile">
 
@@ -232,9 +232,9 @@ function applyResults(data){
 let RES_TXT = null, EV = null;     // testo di risultati.json e dati dell'evento (js/aggiornamento.js)
 async function loadResults(){
   try{
-    const res = await fetch("risultati.json?t="+Date.now(), {cache:"no-store"});
-    if(!res.ok) return null;
-    RES_TXT = await res.text();
+    const testo = await Aggiornamento.scaricaRisultati();   // servizio o risultati.json
+    if(testo === null) return null;
+    RES_TXT = testo;
     const data = JSON.parse(RES_TXT);
     applyResults(data);
     return data;

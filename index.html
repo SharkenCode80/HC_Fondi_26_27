@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HC Fondi Campionati 26-27</title>
 <!-- sceglie in automatico la versione completa o cellulare (vedi js/vista.js) -->
-<script src="js/vista.js?v=2.5.0"></script>
-<script src="js/sincronizza-aiuto.js?v=2.5.0" defer></script>
-<script src="js/dettagli.js?v=2.5.0"></script>
-<script src="js/aggiornamento.js?v=2.5.0"></script>
+<script src="js/vista.js?v=2.7.0"></script>
+<script src="js/sincronizza-aiuto.js?v=2.7.0" defer></script>
+<script src="js/dettagli.js?v=2.7.0"></script>
+<script src="js/aggiornamento.js?v=2.7.0"></script>
 <!-- ===== STILE =====
      Tutto l'aspetto della pagina è nei file della cartella css/.
      Per cambiare tema sostituisci il nome del file qui sotto con uno di:
        css/tema-classico.css  css/tema-scuro.css  css/tema-arancio.css
        css/tema-minimal.css   css/tema-compatto.css
 -->
-<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.5.0" id="tema">
+<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.7.0" id="tema">
 </head>
 <body>
 <div class="wrap">
@@ -322,9 +322,9 @@ function applyResults(data){
 let RES_TXT = null;        // testo di risultati.json (per js/aggiornamento.js)
 async function loadResults(){
   try{
-    const res = await fetch("risultati.json?t="+Date.now(), {cache:"no-store"});
-    if(!res.ok) return null;
-    RES_TXT = await res.text();
+    const testo = await Aggiornamento.scaricaRisultati();   // servizio o risultati.json
+    if(testo === null) return null;
+    RES_TXT = testo;
     const data = JSON.parse(RES_TXT);
     applyResults(data);
     return data;

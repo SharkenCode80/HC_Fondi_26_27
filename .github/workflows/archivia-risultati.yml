@@ -1,0 +1,46 @@
+# Archivio dei risultati: ogni ora copia i risultati dal servizio Cloudflare in
+# risultati.json e rigenera i .ics (archivia_risultati.py). Commit solo se è cambiato
+# qualcosa e nessuna partita è in corso: in pratica un commit a partita finita.
+# Indirizzo del servizio: Settings -> Secrets and variables -> Actions -> Variables ->
+# RISULTATI_API (vuota = la Action non fa niente). Nessun segreto: la lettura è pubblica.
+name: Archivia risultati
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      forza:
+        description: "Archivia anche con partite in corso"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archivia-risultati
+  cancel-in-progress: false
+
+jobs:
+  archivia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copia dal servizio
+        id: copia
+        env:
+          RISULTATI_API: ${{ vars.RISULTATI_API }}
+        run: python3 archivia_risultati.py ${{ inputs.forza && '--forza' || '' }}
+
+      - name: Commit e push
+        if: steps.copia.outputs.cambiato == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add risultati.json calendario*.ics calendari.json
+          git commit -m "Risultati archiviati dal servizio [archivio]"
+          git pull --rebase
+          git push
