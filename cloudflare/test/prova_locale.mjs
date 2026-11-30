@@ -49,6 +49,18 @@ class Telefono {
   }
 }
 
+// lettura pubblica dopo una modifica: il servizio tiene una copia in memoria per 3 s e su
+// Cloudflare ci sono più copie del Worker, quindi si riprova per qualche secondo
+async function pubblico(id, attesoFn) {
+  let x;
+  for (let i = 0; i < 16; i++) {
+    x = (await http("GET", "/v1/risultati")).j.results.find((r) => r.id === id);
+    if (attesoFn(x)) return x;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return x;
+}
+
 // ---------------------------------------------------------------- prove
 let r = await http("GET", "/v1/stato");
 assert.equal(r.stato, 200); passo("stato del servizio");
@@ -77,6 +89,7 @@ const nome = "Prova " + Date.now();
 r = await admin("POST", "/v1/admin/utenti", { nome });
 assert.equal(r.stato, 201, r.t);
 const uid = r.j.id;
+// (se la prova si ferma prima della fine: python3 gestione_risultati.py disattiva <id>)
 r = await admin("POST", `/v1/admin/utenti/${uid}/codice`, { ore: 1 });
 assert.equal(r.stato, 201);
 const codice = r.j.codice;
@@ -116,6 +129,7 @@ assert.equal(r.j.dispositivo, tel.id); passo("chi sono");
 // partita da modificare: la prima ancora da iniziare
 const p = (await http("GET", "/v1/risultati")).j.results.find((x) => x.status === "DA_INIZIARE");
 const percorso = "/v1/risultati/" + p.id;
+try {
 r = await tel.chiama("PUT", percorso, { hs: 1, as: 0, status: "1T", v: p.v });
 assert.equal(r.stato, 200, r.t);
 assert.equal(r.j.v, p.v + 1); passo("risultato modificato, versione aumentata");
@@ -147,8 +161,18 @@ assert.equal(r.stato, 400); passo("stato non ammesso rifiutato");
 r = await tel.chiama("PUT", "/v1/risultati/20991231-2359-u16f-xxx-yyy", { hs: 0, as: 0, status: "1T", v: 0 });
 assert.equal(r.stato, 404); passo("partita fuori calendario rifiutata");
 
-r = await http("GET", "/v1/risultati");
-const ora = r.j.results.find((x) => x.id === p.id);
+r = await tel.chiama("GET", "/v1/registro");
+assert.equal(r.stato, 200, r.t);
+const ultima = r.j.righe[0];
+assert.equal(ultima.partita, p.id); assert.equal(ultima.utente, nome); assert.equal(ultima.dispositivo, "Telefono di prova");
+assert.deepEqual([ultima.dopo.hs, ultima.dopo.v], [2, p.v + 2]);
+assert.ok(!("ip" in ultima) && r.j.righe.every((x) => x.azione === "RISULTATO" || x.azione === "IMPORT"));
+passo("registro per il telefono: ultime modifiche, senza IP");
+
+r = await http("GET", "/v1/registro");
+assert.equal(r.stato, 401); passo("registro senza firma rifiutato");
+
+const ora = await pubblico(p.id, (x) => x && x.v === p.v + 2);
 assert.deepEqual([ora.hs, ora.as, ora.status, ora.v], [2, 0, "1T", p.v + 2]); passo("lettura pubblica aggiornata");
 
 r = await admin("POST", `/v1/admin/dispositivi/${tel.id}/revoca`, {});
@@ -156,19 +180,84 @@ assert.equal(r.stato, 200);
 r = await tel.chiama("PUT", percorso, { hs: 3, as: 0, status: "1T", v: p.v + 2 });
 assert.equal(r.stato, 403); assert.equal(r.j.errore, "revocato"); passo("telefono revocato non può più scrivere");
 
-// riporta la partita com'era (admin import), così la prova si può ripetere
-r = await admin("POST", "/v1/admin/importa", { results: [{ id: p.id, hs: 0, as: 0, status: "DA_INIZIARE" }] });
-assert.equal(r.j.importate, 1); passo("partita di prova riportata a DA_INIZIARE");
+// correzione dall'amministratore (stesse regole: versione, partita, dati)
+r = await http("GET", "/v1/risultati");
+const vAdmin = r.j.results.find((x) => x.id === p.id).v;
+r = await admin("POST", "/v1/admin/risultati/" + p.id, { hs: 4, as: 4, status: "INTERVALLO", v: vAdmin - 1 });
+assert.equal(r.stato, 409); assert.equal(r.j.attuale.v, vAdmin); passo("correzione admin con versione vecchia: conflitto");
+r = await admin("POST", "/v1/admin/risultati/" + p.id, { hs: 4, as: 4, status: "INTERVALLO", v: vAdmin });
+assert.equal(r.stato, 200, r.t); assert.equal(r.j.v, vAdmin + 1); passo("correzione admin riuscita");
+r = await admin("POST", "/v1/admin/risultati/" + p.id, { hs: 4, as: 4, status: "FINITA" });
+assert.equal(r.stato, 400); passo("correzione admin con stato non ammesso: rifiutata");
+assert.equal((await pubblico(p.id, (x) => x && x.status === "INTERVALLO")).status, "INTERVALLO");
+passo("correzione visibile nella lettura pubblica");
+
+r = await admin("GET", "/v1/admin/avvisi?ore=1");
+assert.equal(r.stato, 200);
+assert.ok(r.j.avvisi.some((x) => x.livello === "alto" && x.testo.includes("Telefono di prova")), JSON.stringify(r.j.avvisi));
+assert.ok(r.j.avvisi.some((x) => x.testo.includes("conflitti"))); passo("avvisi: rifiuti del telefono e conflitti");
+
+} finally {
+  // sempre, anche se una prova è fallita: la partita torna com'era (DA_INIZIARE)
+  const fine = await admin("POST", "/v1/admin/importa", { results: [{ id: p.id, hs: 0, as: 0, status: "DA_INIZIARE" }] });
+  if (fine.stato !== 200) console.error("ATTENZIONE: partita di prova non ripristinata:", p.id, fine.t);
+}
+passo("partita di prova riportata a DA_INIZIARE");
+
+// ruolo: segnapunti di partenza, poi admin e di nuovo segnapunti
+r = await admin("GET", "/v1/admin/utenti");
+assert.equal(r.j.utenti.find((u) => u.id === uid).ruolo, "segnapunti");
+r = await admin("POST", `/v1/admin/utenti/${uid}/ruolo`, { ruolo: "admin" });
+assert.equal(r.j.ruolo, "admin");
+r = await admin("POST", `/v1/admin/utenti/${uid}/ruolo`, { ruolo: "capo" });
+assert.equal(r.stato, 400);
+r = await admin("POST", `/v1/admin/utenti/${uid}/ruolo`, { ruolo: "segnapunti" });
+assert.equal(r.j.ruolo, "segnapunti"); passo("ruolo: segnapunti di partenza, cambio in admin e ritorno, valori non ammessi rifiutati");
+
+// telefono perso: nuovo codice che annulla il precedente e revoca i telefoni
+r = await admin("POST", `/v1/admin/utenti/${uid}/codice`, { ore: 1 });
+const codiceVecchio = r.j.codice;
+assert.equal(r.j.codici_annullati, 0);
+const tel3 = new Telefono();
+r = await tel3.chiama("POST", "/v1/attiva", { codice: codiceVecchio, chiave: tel3.pubB64, nome_dispositivo: "Terzo" });
+assert.equal(r.stato, 201); tel3.id = r.j.dispositivo;
+r = await admin("POST", `/v1/admin/utenti/${uid}/codice`, { ore: 1 });           // codice non usato...
+const codiceAnnullato = r.j.codice;
+r = await admin("POST", `/v1/admin/utenti/${uid}/codice`, { ore: 1, revoca_dispositivi: true });
+assert.equal(r.j.codici_annullati, 1); assert.equal(r.j.dispositivi_revocati, 1);
+const codiceNuovo = r.j.codice;
+const tel4 = new Telefono();
+r = await tel4.chiama("POST", "/v1/attiva", { codice: codiceAnnullato, chiave: tel4.pubB64, nome_dispositivo: "Quarto" });
+assert.equal(r.stato, 403); passo("nuovo codice: il precedente non usato è annullato");
+r = await tel3.chiama("GET", "/v1/io");
+assert.equal(r.stato, 403); passo("telefono perso: i telefoni dell'utente sono revocati");
+r = await tel4.chiama("POST", "/v1/attiva", { codice: codiceNuovo, chiave: tel4.pubB64, nome_dispositivo: "Quarto" });
+assert.equal(r.stato, 201); passo("telefono perso: il nuovo codice funziona");
+
+r = await admin("GET", `/v1/admin/registro?utente=${uid}&limite=200`);
+assert.ok(r.j.righe.length > 5 && r.j.righe.every((x) => x.utente_id === uid));
+assert.ok(r.j.righe[0].id > r.j.righe[r.j.righe.length - 1].id);
+const az = new Set(r.j.righe.map((x) => x.azione));
+for (const x of ["ADMIN_NUOVO_UTENTE", "ADMIN_CODICE", "ADMIN_REVOCA", "ATTIVAZIONE", "RISULTATO"]) assert.ok(az.has(x), "manca " + x);
+passo("registro per utente: sue azioni e azioni dell'admin su di lui, dalla più recente");
+
+r = await admin("GET", "/v1/admin/utenti");
+const io3 = r.j.utenti.find((u) => u.id === uid);
+assert.equal(io3.codici_in_attesa.length, 0);
+assert.equal(io3.dispositivi.filter((d) => !d.revocato_il).length, 1); passo("elenco utenti con telefoni e codici in attesa");
 
 r = await admin("GET", "/v1/admin/registro?limite=1000");
 const mie = r.j.righe.filter((x) => x.dispositivo_id === tel.id || x.utente_nome === nome);
 const azioni = mie.map((x) => `${x.azione}:${x.esito}`);
-for (const atteso of ["ATTIVAZIONE:OK", "IO:OK", "RISULTATO:OK", "RISULTATO:INVARIATO", "RISULTATO:CONFLITTO",
+for (const atteso of ["ATTIVAZIONE:OK", "IO:OK", "REGISTRO:OK", "RISULTATO:OK", "RISULTATO:INVARIATO", "RISULTATO:CONFLITTO",
                       "RISULTATO:NEGATO", "RISULTATO:ERRORE"]) {
   assert.ok(azioni.includes(atteso), "manca nel registro: " + atteso + " in " + azioni.join(", "));
 }
 const modifica = mie.find((x) => x.azione === "RISULTATO" && x.esito === "OK");
 assert.ok(modifica.prima && modifica.dopo && modifica.ip !== undefined);
 passo(`registro completo (${mie.length} righe per questo telefono/utente, con prima e dopo)`);
+
+r = await admin("POST", `/v1/admin/utenti/${uid}/disattiva`, {});
+assert.equal(r.stato, 200); passo("utente di prova disattivato");
 
 console.log(`\n${ok} prove superate`);

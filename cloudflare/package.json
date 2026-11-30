@@ -1,0 +1,6 @@
+{
+  "name": "hcf-risultati",
+  "private": true,
+  "type": "module",
+  "description": "Servizio risultati HC Fondi (Cloudflare Workers): vedi README.md"
+}

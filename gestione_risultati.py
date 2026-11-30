@@ -3,7 +3,8 @@
 
 Uso:
   python3 gestione_risultati.py utenti                      utenti e telefoni
-  python3 gestione_risultati.py nuovo-utente "Mario Rossi"  nuovo segnapunti
+  python3 gestione_risultati.py nuovo-utente "Mario Rossi"  nuovo segnapunti (--admin: amministratore)
+  python3 gestione_risultati.py ruolo ID segnapunti|admin   cambia il ruolo
   python3 gestione_risultati.py codice ID [--ore 48]        codice di attivazione (monouso)
   python3 gestione_risultati.py disattiva ID | riattiva ID  utente escluso / riammesso
   python3 gestione_risultati.py revoca d_XXXX               telefono escluso per sempre
@@ -25,6 +26,8 @@ import stat
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.expanduser("~/.config/hcf-risultati/config.json")
@@ -74,9 +77,9 @@ def cmd_utenti(a):
         stato = "attivo" if u["attivo"] else "DISATTIVATO"
         print(f'{u["id"]:>3}  {u["nome"]}  ({u["ruolo"]}, {stato}, creato {u["creato_il"][:10]})')
         for d in u["dispositivi"]:
-            rev = f'  REVOCATO {d["revocato_il"][:16]}' if d["revocato_il"] else ""
-            print(f'       {d["id"]}  {d["nome"] or "-"}  attivato {d["creato_il"][:16]}  '
-                  f'ultimo uso {(d["ultimo_uso"] or "-")[:16]}{rev}')
+            rev = f'  REVOCATO {ora_italiana(d["revocato_il"])[:16]}' if d["revocato_il"] else ""
+            print(f'       {d["id"]}  {d["nome"] or "-"}  attivato {ora_italiana(d["creato_il"])[:16]}  '
+                  f'ultimo uso {ora_italiana(d["ultimo_uso"])[:16]}{rev}')
 
 
 def cmd_nuovo_utente(a):
@@ -88,7 +91,7 @@ def cmd_nuovo_utente(a):
 def cmd_codice(a):
     r = chiama("POST", f"/v1/admin/utenti/{a.id}/codice", {"ore": a.ore})
     print(f'Codice per {r["utente"]}:  {r["codice"]}')
-    print(f'Valido fino a {r["scade_il"][:16].replace("T", " ")} UTC, una sola volta. '
+    print(f'Valido fino al {ora_italiana(r["scade_il"])[:16]}, una sola volta. '
           "Comunicalo a voce o in un messaggio privato: non viene più mostrato.")
 
 
@@ -97,9 +100,22 @@ def cmd_attivo(a, azione):
     print(f'{r["nome"]}: {"attivo" if r["attivo"] else "disattivato"}')
 
 
+def cmd_ruolo(a):
+    r = chiama("POST", f"/v1/admin/utenti/{a.id}/ruolo", {"ruolo": a.ruolo})
+    print(f'{r["nome"]}: {r["ruolo"]}')
+
+
 def cmd_revoca(a):
     r = chiama("POST", f"/v1/admin/dispositivi/{a.id}/revoca", {})
     print(f'Telefono {r["id"]} revocato ({r["revocato_il"][:16]}).')
+
+
+def ora_italiana(iso):
+    """'2026-11-30T13:18:15.123Z' -> '30/11/2026 14:18:15' (Europe/Rome)."""
+    if not iso:
+        return "-"
+    d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return d.astimezone(ZoneInfo("Europe/Rome")).strftime("%d/%m/%Y %H:%M:%S")
 
 
 def stampa_riga(r):
@@ -109,7 +125,7 @@ def stampa_riga(r):
         r["partita"] or "",
         f'{r["prima"] or "-"} -> {r["dopo"] or "-"}' if r["prima"] or r["dopo"] else "",
         r["dettaglio"] or "") if x)
-    print(f'{r["id"]:>6}  {r["quando"][:19].replace("T", " ")}  {r["azione"]:<18} {r["esito"]:<9} {chi}{disp}  {dettagli}')
+    print(f'{r["id"]:>6}  {ora_italiana(r["quando"])}  {r["azione"]:<18} {r["esito"]:<9} {chi}{disp}  {dettagli}')
 
 
 def tutte_le_righe(dopo=0):
@@ -173,6 +189,8 @@ def main():
     x = s.add_parser("disattiva"); x.add_argument("id", type=int); x.set_defaults(f=lambda a: cmd_attivo(a, "disattiva"))
     x = s.add_parser("riattiva"); x.add_argument("id", type=int); x.set_defaults(f=lambda a: cmd_attivo(a, "riattiva"))
     x = s.add_parser("revoca"); x.add_argument("id"); x.set_defaults(f=cmd_revoca)
+    x = s.add_parser("ruolo"); x.add_argument("id", type=int); x.add_argument("ruolo", choices=["segnapunti", "admin"])
+    x.set_defaults(f=cmd_ruolo)
     x = s.add_parser("registro"); x.add_argument("--ultime", type=int, default=50); x.set_defaults(f=cmd_registro)
     x = s.add_parser("esporta-registro"); x.add_argument("file", nargs="?"); x.set_defaults(f=cmd_esporta)
     x = s.add_parser("importa"); x.add_argument("file", nargs="?", default=os.path.join(HERE, "risultati.json"))

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pannello risultati · HC Fondi</title>
+<!-- Pannello di amministrazione. Funziona:
+     - online su Cloudflare (Worker hcf-admin, dietro Cloudflare Access);
+     - in locale con "python3 pannello_admin.py" (server che custodisce il token).
+     Pubblicato su GitHub Pages non fa niente (nessuna API, nessun segreto). -->
+<link rel="stylesheet" href="pannello.css">
+<script src="pannello.js" defer></script>
+</head>
+<body>
+<header class="testa">
+  <div>
+    <h1>Pannello risultati</h1>
+    <p class="sotto">HC Fondi · utenti, telefoni e registro del servizio</p>
+  </div>
+  <div class="in-linea">
+    <span id="chi" class="chi" hidden></span>
+    <a id="esci" class="btn" href="/cdn-cgi/access/logout" hidden>Esci</a>
+    <button type="button" id="aggiorna" class="btn">↻ Aggiorna</button>
+  </div>
+</header>
+
+<p id="avviso" class="avviso" hidden></p>
+
+<main>
+  <section class="riquadro">
+    <div class="riga-titolo">
+      <h2>Avvisi</h2>
+      <label>Periodo
+        <select id="avvisi-ore">
+          <option value="24" selected>ultime 24 ore</option><option value="168">ultimi 7 giorni</option>
+          <option value="720">ultimi 30 giorni</option>
+        </select>
+      </label>
+    </div>
+    <ul id="avvisi" class="avvisi"><li class="vuoto">Caricamento…</li></ul>
+  </section>
+
+  <section class="riquadro">
+    <div class="riga-titolo">
+      <h2>Utenti</h2>
+      <form id="nuovo-utente" class="in-linea">
+        <label class="spunta"><input type="checkbox" id="mostra-spenti"> mostra i disattivati</label>
+        <input type="text" id="nome-utente" placeholder="Nome e cognome" maxlength="80" required>
+        <select id="ruolo-utente" aria-label="Ruolo">
+          <option value="segnapunti" selected>Segnapunti</option><option value="admin">Admin</option>
+        </select>
+        <button type="submit" class="btn primario">＋ Nuovo utente</button>
+      </form>
+    </div>
+    <p class="nota">Ruoli: <b>Segnapunti</b> inserisce i risultati dall'app (codice personale una volta, poi
+      impronta: nessun login Cloudflare). <b>Admin</b> può fare lo stesso dall'app; la console si apre solo
+      con un'email autorizzata in Cloudflare Access. Chi guarda il sito non ha bisogno di nulla.
+      <span id="console-chi"></span></p>
+    <div id="utenti" class="utenti"><p class="vuoto">Caricamento…</p></div>
+  </section>
+
+  <section class="riquadro">
+    <div class="riga-titolo">
+      <h2>Correggi un risultato</h2>
+    </div>
+    <form id="correzione" class="correzione">
+      <label class="largo">Partita
+        <select id="corr-partita" required><option value="">— scegli —</option></select>
+      </label>
+      <label>Casa <input type="number" id="corr-hs" min="0" max="199" required></label>
+      <label>Ospiti <input type="number" id="corr-as" min="0" max="199" required></label>
+      <label>Stato
+        <select id="corr-stato">
+          <option value="DA_INIZIARE">Da iniziare</option><option value="1T">I Tempo</option>
+          <option value="INTERVALLO">Intervallo</option><option value="2T">II Tempo</option>
+          <option value="PARZIALE">Parziale</option><option value="FINE">Finale</option>
+        </select>
+      </label>
+      <button type="submit" class="btn primario">Salva correzione</button>
+    </form>
+    <p class="nota" id="corr-attuale">La correzione viene registrata con il tuo nome e il valore precedente.</p>
+  </section>
+
+  <details class="riquadro registro-box" id="registro-box">
+    <summary><h2>Registro</h2><span class="nota">tutte le operazioni, anche quelle rifiutate · tocca per aprire</span></summary>
+    <div class="riga-titolo">
+      <div class="in-linea">
+        <label>Utente
+          <select id="filtro-utente"><option value="">Tutti</option></select>
+        </label>
+        <label>Righe
+          <select id="filtro-righe">
+            <option>50</option><option selected>100</option><option>300</option><option>1000</option>
+          </select>
+        </label>
+        <label class="spunta"><input type="checkbox" id="nascondi-letture" checked> nascondi le letture</label>
+        <button type="button" class="btn" id="scarica">⬇ Scarica tutto (CSV)</button>
+      </div>
+    </div>
+    <div class="tabella-scorre">
+      <table class="registro">
+        <thead><tr><th>Quando</th><th>Chi</th><th>Telefono</th><th>Azione</th><th>Partita / dettaglio</th><th>Esito</th><th>IP</th></tr></thead>
+        <tbody id="registro"><tr><td colspan="7" class="vuoto">Caricamento…</td></tr></tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<dialog id="dialogo-codice" class="dialogo">
+  <h2>Codice di attivazione</h2>
+  <p>Per <b id="codice-utente"></b>:</p>
+  <p class="codice" id="codice-testo"></p>
+  <p class="nota" id="codice-nota"></p>
+  <p class="nota">Il codice si vede solo adesso: comunicalo a voce o in un messaggio privato.
+     Va inserito una volta nell'app (Impostazioni → Codice personale → Attiva questo telefono).</p>
+  <div class="azioni-dialogo">
+    <button type="button" class="btn" id="copia-codice">Copia</button>
+    <button type="button" class="btn primario" id="chiudi-codice">Chiudi</button>
+  </div>
+</dialog>
+</body>
+</html>

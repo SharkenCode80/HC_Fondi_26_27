@@ -5,7 +5,7 @@
 CREATE TABLE IF NOT EXISTS utenti (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   nome       TEXT NOT NULL UNIQUE,
-  ruolo      TEXT NOT NULL DEFAULT 'segnapunti',
+  ruolo      TEXT NOT NULL DEFAULT 'segnapunti',   -- segnapunti | admin
   attivo     INTEGER NOT NULL DEFAULT 1,
   creato_il  TEXT NOT NULL
 );

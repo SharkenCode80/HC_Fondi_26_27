@@ -19,13 +19,19 @@ Testi, commenti e messaggi di commit in **italiano**.
 - `genera_ics.py` → `calendario*.ics` + `calendari.json` (UID da `eventi_comuni.py`).
 - `sincronizza_google.py`: sincronizzazione con un calendario Google proprio (oggi non
   usata: i calendari Google pubblici sono "Da URL", ID in `js/calendari-google.js`).
-- `verifica_figh.py`: confronto con il sito FIGH (Area 7, U14 F compresa) e caricamento dei risultati.
-  U14 F a concentramento: ordine squadre = FIGH, `gir` = solo il luogo.
+- `verifica_figh.py`: confronto con il sito FIGH (Area 7, U14 F e U14 M girone Lazio comprese) e
+  caricamento dei risultati. U14 F (`u14`) e U14 M (`u14m`) a concentramento: ordine squadre = FIGH,
+  `gir` = solo il luogo. Nell'Excel più gare nella stessa cella, separate da una riga vuota.
 - Servizio risultati (in preparazione, non ancora in linea): `cloudflare/` (Worker + D1,
   `PROTOCOLLO.md`, `README.md`). Lettura pubblica, scrittura solo dall'app Android
   (repo privato `HC_Fondi_risultati-app-android`, telefoni attivati con codice + impronta),
   registro di ogni operazione. Pagine: `SERVIZIO` in `js/aggiornamento.js` (vuoto =
   risultati.json). Archivio orario: `archivia_risultati.py` + `.github/workflows/archivia-risultati.yml`.
+  In linea: https://hcf-risultati.hcfondi.workers.dev (pagine di prova `prova*.html` da
+  `genera_prova.py`). Amministrazione: pannello online https://hcf-admin.hcfondi.workers.dev
+  (Worker `src/admin-worker.js` + `wrangler-admin.toml`, dietro Cloudflare Access, stessa pagina
+  `pannello/`), riserva locale `pannello_admin.py`, terminale `gestione_risultati.py`. Documentazione tecnica con grafici Mermaid: `docs/ARCHITETTURA.md`
+  (aggiornarla insieme al codice).
 - Stile: `css/base.css` + un tema `css/tema-*.css` (attivo: `tema-rossoblu`), `css/mobile.css`,
   `css/sincronizza.css`. Nessuno stile dentro le pagine HTML.
 
@@ -38,15 +44,18 @@ python3 aggiorna_id.py             # id mancanti, righe DA_INIZIARE nuove in ris
 python3 aggiorna_versione.py X.Y.Z # dopo modifiche a css/ o js/: "?v=" nelle pagine e nei temi
 python3 -m unittest test_sincronizza test_verifica_figh test_id test_pagine
 python3 -m http.server 8000        # prova in locale (http://localhost:8000)
+python3 pannello_admin.py          # pannello di amministrazione (browser, solo 127.0.0.1)
 python3 gestione_risultati.py ...  # servizio risultati: utenti, codici, revoche, registro, importa
 python3 archivia_risultati.py      # servizio -> risultati.json + .ics (RISULTATI_API)
 (cd cloudflare && node test/prova_locale.mjs)   # con "wrangler dev --local" avviato
+(cd cloudflare && node test/prova_access.mjs)   # pannello online, senza rete
 ```
 Solo libreria standard di Python (3.9), tranne `sincronizza_google.py` (`requirements.txt`) e
 `converti_excel.py` (`openpyxl`, oggi non installato nel Python di sistema).
 
 ## Regole
-- **Mai committare**: `cloudflare/.dev.vars`, `cloudflare/.wrangler/`, il token amministratore
+- **Mai committare**: le email degli amministratori (`ADMIN_EMAILS` è un segreto del Worker),
+  `cloudflare/.dev.vars`, `cloudflare/.wrangler/`, il token amministratore
   (`~/.config/hcf-risultati/config.json`), la cartella `Documenti/` (Excel, backup, PDF FIGH, registro), `STATO_LAVORI.md`,
   `TestCalendario1.jpeg`, `mockup/`, i file `*-FIGH.json`, chiavi/token Google. Non stampare mai segreti.
 - Mai pubblicare iframe personalizzati o ID di calendari Google privati: solo gli ID

@@ -1,7 +1,7 @@
 # HC Fondi Campionati 26-27
 
 Tabellone web della stagione 2026/2027 dell'**HC Fondi**: Serie B, U18 F, U16 F, U16 M,
-U14 F, gare interne ed eventi (Selezione Talenti, finali), dal 03/11/2026 al 30/06/2027.
+U14 F, U14 M, gare interne ed eventi (Selezione Talenti, finali), dal 03/11/2026 al 30/06/2027.
 
 Indirizzo: **<https://sharkencode80.github.io/HC_Fondi_26_27/>**
 
@@ -20,6 +20,7 @@ Il sito ha due versioni e sceglie da solo quella adatta al dispositivo:
 2. [Aggiornare il sito](#2-aggiornare-il-sito)
 3. [Guida per l'utente](#3-guida-per-lutente)
 4. [Funzionamento tecnico](#4-funzionamento-tecnico)
+5. [Architettura dei risultati in tempo reale](docs/ARCHITETTURA.md) (documento tecnico con grafici)
 
 ---
 
@@ -236,28 +237,68 @@ I risultati già pubblicati sul sito FIGH si possono caricare in automatico con
 
 ### Servizio risultati (Cloudflare) — in prova
 
-I risultati in tempo reale passano da un servizio Cloudflare (Worker + database D1,
-cartella [`cloudflare/`](cloudflare/README.md), protocollo in
-[`cloudflare/PROTOCOLLO.md`](cloudflare/PROTOCOLLO.md)):
-<https://hcf-risultati.hcfondi.workers.dev/v1/risultati>.
+I risultati in tempo reale passano da un servizio Cloudflare
+(<https://hcf-risultati.hcfondi.workers.dev/v1/risultati>): l'app dei segnapunti li scrive, le
+pagine li leggono, una GitHub Action li archivia in `risultati.json`. Dettagli tecnici, grafici e
+sicurezza in **[docs/ARCHITETTURA.md](docs/ARCHITETTURA.md)**; formato delle richieste in
+[cloudflare/PROTOCOLLO.md](cloudflare/PROTOCOLLO.md); messa in linea in
+[cloudflare/README.md](cloudflare/README.md).
+
+```mermaid
+flowchart LR
+    APP["📱 App segnapunti<br/>(codice + impronta)"] -- "scrive (firmato)" --> CF["☁️ Cloudflare<br/>Worker + D1 + registro"]
+    CF -- "legge (pubblico)" --> PAG["🌐 Pagine su GitHub Pages"]
+    CF -- "ogni ora, a partita finita" --> ARC["📁 risultati.json + .ics"]
+    ARC --> PAG
+    ADM["🔐 Pannello online<br/>(Cloudflare Access)"] -- "amministra" --> CF
+```
 
 - **Lettura** pubblica, senza credenziali: le pagine non contengono segreti.
 - **Scrittura** solo dall'app Android (repository privato `HC_Fondi_risultati-app-android`):
-  ogni telefono si attiva una volta con un codice personale monouso, poi firma le richieste
-  con una chiave protetta dall'impronta.
-- **Registro** di ogni operazione (chi, quando, da quale telefono, valore prima e dopo),
-  anche di quelle rifiutate; non si può modificare né cancellare.
-- **Amministrazione** dal computer: `python3 gestione_risultati.py utenti | nuovo-utente |
-  codice | disattiva | riattiva | revoca | registro | esporta-registro | importa | risultati`
-  (token in `~/.config/hcf-risultati/config.json`, mai nel repository).
-- **Pagina di prova**: `prova.html` / `prova-mobile.html` (fascia gialla, noindex), generate
-  con `python3 genera_prova.py [indirizzo]` da index.html e mobile.html: rigenerarle dopo
-  ogni modifica alle due pagine. Le pagine ufficiali leggono ancora `risultati.json`; per
-  passarle al servizio basta `SERVIZIO_PREDEFINITO` in `js/aggiornamento.js`.
-- **Archivio**: `archivia_risultati.py` (GitHub Action ogni ora) copia i risultati in
+  ogni telefono si attiva una volta con un **codice personale monouso**, poi firma le richieste
+  con una chiave che si sblocca con l'**impronta**.
+- **Registro** di ogni operazione (chi, quando, da quale telefono, valore prima e dopo), anche
+  di quelle rifiutate: non si può modificare né cancellare. Nell'app, scheda **Registro**
+  (ultime modifiche); completo nel pannello.
+- **Pagina di prova**: `prova.html` / `prova-mobile.html` (fascia gialla, noindex), generate con
+  `python3 genera_prova.py [indirizzo]`: rigenerarle dopo ogni modifica a index.html e
+  mobile.html. Le pagine ufficiali leggono ancora `risultati.json`; per passarle al servizio
+  basta `SERVIZIO_PREDEFINITO` in `js/aggiornamento.js`.
+- **Archivio**: la GitHub Action *Archivia risultati* (ogni ora) copia i risultati in
   `risultati.json` e rigenera i `.ics`, solo a partite finite. Si attiva impostando la
-  variabile `RISULTATI_API` del repository: **non durante le prove**, altrimenti i
-  risultati di prova finirebbero in `risultati.json`.
+  variabile `RISULTATI_API` del repository: **non durante le prove**, altrimenti i risultati
+  di prova finirebbero in `risultati.json`.
+
+#### Pannello di amministrazione
+
+**Online**: <https://hcf-admin.hcfondi.workers.dev> — da qualunque browser, anche dal telefono.
+Prima di vedere la pagina si passa dal login di **Cloudflare Access** (email → codice usa e getta,
+oppure Google); entrano solo le email autorizzate. Configurazione: [cloudflare/README.md](cloudflare/README.md).
+
+**Riserva sul computer** (stessa pagina, con il token amministratore):
+
+```bash
+python3 pannello_admin.py        # si apre nel browser (solo su questo computer)
+```
+
+| Cosa vuoi fare | Nel pannello |
+|---|---|
+| Nuovo segnapunti | scrivi nome e cognome, ruolo **Segnapunti** → **＋ Nuovo utente**, poi **Nuovo codice** sulla sua scheda e comunica il codice (si vede una volta sola). Il segnapunti usa solo l'app: nessun login Cloudflare |
+| Nuovo amministratore | come sopra con ruolo **Admin** (per l'app); per la console aggiungi la sua email nella policy di Cloudflare Access e in `ADMIN_EMAILS` |
+| Cambiare ruolo | **Rendi admin** / **Rendi segnapunti** sulla scheda |
+| Vedere cosa ha fatto | **Azioni** sulla scheda: registro di quell'utente, dalla più recente |
+| Telefono perso o rubato | **Telefono perso**: revoca tutti i suoi telefoni, annulla i codici non usati e crea un codice nuovo |
+| Escludere un solo telefono | **Revoca** accanto al telefono |
+| Sospendere una persona | **Disattiva** (poi **Riattiva**) |
+| Sistemare un punteggio sbagliato | **Correggi un risultato**: scegli la partita, gol e stato → *Salva correzione* (registrata con il tuo nome) |
+| Controllare che vada tutto bene | **Avvisi**: telefoni con richieste rifiutate, tentativi di accesso, conflitti, errori |
+| Vedere o salvare il registro | **Registro** in fondo (chiuso, toccalo per aprirlo) → **⬇ Scarica tutto (CSV)** (si apre con Excel) |
+
+Il pannello online non usa il token: riconosce l'amministratore dal login di Cloudflare Access
+e nel registro scrive la sua email. Il token amministratore (solo per il pannello locale e gli
+script) sta in `~/.config/hcf-risultati/config.json` (permessi 600) e non arriva mai al browser. Le stesse operazioni si fanno da terminale con
+`python3 gestione_risultati.py utenti | nuovo-utente | codice [--ore N] | disattiva | riattiva |
+revoca | registro | esporta-registro | importa | risultati`.
 
 ### Controllo con il sito FIGH (`verifica_figh.py`)
 
@@ -278,12 +319,13 @@ python3 verifica_figh.py online       # oppure direttamente: scarica | online | 
 | **4 · Carica risultati** | dal sito o da `risultati-FIGH.json`: elenca risultati nuovi (`+`), diversi (`~`) e non caricabili (`!`), poi chiede conferma | `risultati.json`, solo rispondendo **s** |
 
 Cosa controlla, per ogni partita di HC Fondi: che ci sia da entrambe le parti, categoria
-(Serie B / U18 F / U16 F / U16 M / U14 F / gara interna), ora, squadra di casa, avversario,
+(Serie B / U18 F / U16 F / U16 M / U14 F / U14 M / gara interna), ora, squadra di casa, avversario,
 impianto e risultato (indicando se sul sito è già ufficiale). Selezione Talenti e finali non
 sono sul sito FIGH Area 7 e non vengono controllati.
 
-**U14 F (concentramenti):** le tre squadre giocano nello stesso impianto e la FIGH può mettere
-HC Fondi in casa anche in una gara giocata a Gaeta o Salerno. In `calendario.json` le squadre
+**U14 F e U14 M (concentramenti):** le squadre del girone (tre per la U14 F, quattro per la
+U14 M, girone Lazio) giocano nello stesso impianto e la FIGH può mettere HC Fondi in casa anche
+in una gara giocata a Gaeta, Salerno, Pontinia o Roma. In `calendario.json` le squadre
 sono nell'ordine della FIGH; `gir` (Casa/Trasferta) dice solo dove si gioca. Per questo
 `verifica_figh.py` confronta la squadra di casa (`home`), non `gir`, e il punteggio segue
 lo stesso ordine. Per `online`/`offline` il codice di uscita è
@@ -477,7 +519,7 @@ non c'è abbastanza **margine**, le segna in rosso con **⚠ possibile accavalla
 
 - Le durate (in minuti) e il margine si possono cambiare nel pannello che compare in alto.
 - I valori scelti restano salvati nel browser di quel dispositivo.
-- Valori iniziali: Serie B, U18 F e gare interne 70′; U16 60′; U14 F 50′;
+- Valori iniziali: Serie B, U18 F e gare interne 70′; U16 60′; U14 F e U14 M 50′;
   margine 30′, che comprende gli spostamenti.
 
 ### Versione cellulare (`mobile.html`)
@@ -517,6 +559,9 @@ Dopo aver salvato `risultati.json` su GitHub il risultato compare in circa 1-2 m
 
 ## 4. Funzionamento tecnico
 
+Il servizio dei risultati in tempo reale (Cloudflare, app, archivio, pannello, sicurezza) è
+descritto con grafici in **[docs/ARCHITETTURA.md](docs/ARCHITETTURA.md)**.
+
 ### Struttura
 
 ```
@@ -527,8 +572,9 @@ HC_Fondi_26_27/
 ├── calendario-google.html calendario Google incorporato (per ora nascosta)
 ├── index-old.html        versione precedente, senza "Sincronizza" (noindex)
 ├── mobile-old.html       versione cellulare precedente (noindex)
+├── prova.html, prova-mobile.html  pagine di prova collegate al servizio (da genera_prova.py, noindex)
 ├── calendario.json       dati del calendario (generato dall'Excel)
-├── risultati.json        punteggi (facoltativo)
+├── risultati.json        punteggi (archivio; in tempo reale: servizio Cloudflare)
 ├── converti_excel.py     Excel → calendario.json (+ lancia genera_ics.py)
 ├── genera_ics.py         calendario.json → calendario*.ics + calendari.json
 ├── eventi_comuni.py      UID e contenuto degli eventi, id delle partite, lettura/scrittura risultati
@@ -541,6 +587,14 @@ HC_Fondi_26_27/
 ├── verifica_figh.py      controllo con il sito FIGH + caricamento risultati
 ├── test_verifica_figh.py test del controllo FIGH (pagine finte)
 ├── requirements.txt      librerie Google (solo per sincronizza_google.py)
+├── gestione_risultati.py amministrazione del servizio risultati da terminale
+├── pannello_admin.py     pannello di amministrazione locale di riserva (pagina in pannello/)
+├── archivia_risultati.py servizio → risultati.json + .ics (GitHub Action oraria)
+├── genera_prova.py       prova.html / prova-mobile.html da index.html / mobile.html
+├── cloudflare/           servizio risultati: Worker, schema D1, protocollo, prove
+├── pannello/             pagina del pannello, online (Worker hcf-admin) e locale
+├── docs/ARCHITETTURA.md  documentazione tecnica con grafici
+├── .github/workflows/archivia-risultati.yml  archivio orario dei risultati
 ├── css/
 │   ├── base.css          struttura + variabili (colori, font, dimensioni) + pannello dettagli
 │   ├── tema-*.css        ogni tema importa base.css e ridefinisce le variabili
@@ -550,7 +604,7 @@ HC_Fondi_26_27/
 │   ├── vista.js          sceglie index.html o mobile.html in base allo schermo
 │   ├── sincronizza-aiuto.js  guida del pulsante "?" accanto a "Sincronizza"
 │   ├── dettagli.js       pannello dettagli di una partita (index.html e mobile.html)
-│   ├── aggiornamento.js  aggiornamento automatico dei risultati (index.html e mobile.html)
+│   ├── aggiornamento.js  aggiornamento automatico dei risultati (servizio o risultati.json)
 │   └── calendari-google.js   ID dei calendari Google pubblici
 ├── README.md
 └── .gitignore
@@ -559,7 +613,9 @@ HC_Fondi_26_27/
 ### Dall'Excel al JSON (`converti_excel.py`)
 
 Il foglio contiene 8 blocchi mese da 3 colonne (`GIORNO | G | PARTITA HC FONDI`). Le
-giornate con due voci occupano due righe con le celle del giorno unite. Lo script:
+giornate con due voci occupano due righe con le celle del giorno unite; in alternativa più
+partite possono stare **nella stessa cella, separate da una riga vuota** (così sono inserite
+le due gare di ogni concentramento U14 M). Lo script:
 
 1. trova i blocchi mese leggendo le intestazioni (`NOVEMBRE 2026`, …);
 2. per ogni riga ricava il giorno, anche dalle celle unite, e controlla il giorno della
@@ -568,7 +624,7 @@ giornate con due voci occupano due righe con le celle del giorno unite. Lo scrip
    `CATEGORIA – HH:MM – CASA|TRASFERTA` / `vs AVVERSARIO` / `Impianto - Città`;
 4. con **CASA** mette HC Fondi come `home`, con **TRASFERTA** come `away`. Se la seconda
    riga nomina le due squadre (`HC Fondi vs PDO Handball Salerno 1985`) tiene l'ordine
-   scritto: serve per i concentramenti U14 F, dove la FIGH può mettere HC Fondi in casa
+   scritto: serve per i concentramenti U14 F e U14 M, dove la FIGH può mettere HC Fondi in casa
    anche fuori Fondi (CASA/TRASFERTA resta il luogo: Fondi o fuori);
 5. riconosce le gare interne (`U18F/U16F … vs HC Fondi U16F`): la squadra di casa è la
    categoria dell'intestazione che **non** compare nell'avversario (`HC Fondi U18F`);
@@ -585,6 +641,7 @@ sono usati in modo uniforme.
 | `u16f` | U16 F | `U16F`, `Finali U16` |
 | `u16m` | U16 M | `U16M` |
 | `u14` | U14 F | `UNDER 14`, `U14` (es. `U14F – 10:00 – TRASFERTA`) |
+| `u14m` | U14 M | `U14M`, `U14 M` (es. `U14M – 09:00 – TRASFERTA`) |
 | `interna` | Gara interna | intestazione con `/` (es. `U18F/U16F`) |
 | `sel` | Selezione Talenti | `Selezione dei Talenti` e testi non riconosciuti |
 
