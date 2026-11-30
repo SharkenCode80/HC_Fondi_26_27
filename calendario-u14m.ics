@@ -1,0 +1,174 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HC Fondi//Campionati 26-27//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:HC Fondi · U14 M
+X-WR-CALDESC:Partite HC Fondi stagione 2026/2027 - https://sharkencode80.gi
+ thub.io/HC_Fondi_26_27/
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Rome
+X-LIC-LOCATION:Europe/Rome
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:u14m-cus-cassino-gaeta-u14m-hc-fondi-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20261212T090000
+DTEND;TZID=Europe/Rome:20261212T095000
+SUMMARY:U14 M · CUS Cassino Gaeta U14M – HC Fondi
+LOCATION:Impianto Sportivo Polivalente Palasport - Gaeta
+DESCRIPTION:In trasferta\nCalendario completo: https://sharkencode80.github
+ .io/HC_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-hc-fondi-hc-roma-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20261212T110000
+DTEND;TZID=Europe/Rome:20261212T115000
+SUMMARY:U14 M · HC Fondi – HC Roma
+LOCATION:Impianto Sportivo Polivalente Palasport - Gaeta
+DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
+ C_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-hc-fondi-bcc-roma-pontinia-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270130T090000
+DTEND;TZID=Europe/Rome:20270130T095000
+SUMMARY:U14 M · HC Fondi – BCC Roma Pontinia
+LOCATION:Tensostruttura - Fondi
+DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
+ C_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-hc-fondi-cus-cassino-gaeta-u14m-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270130T100000
+DTEND;TZID=Europe/Rome:20270130T105000
+SUMMARY:U14 M · HC Fondi – CUS Cassino Gaeta U14M
+LOCATION:Tensostruttura - Fondi
+DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
+ C_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-hc-roma-hc-fondi-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270220T100000
+DTEND;TZID=Europe/Rome:20270220T105000
+SUMMARY:U14 M · HC Roma – HC Fondi
+LOCATION:Palasport Marica Bianchi - Pontinia
+DESCRIPTION:In trasferta\nCalendario completo: https://sharkencode80.github
+ .io/HC_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-bcc-roma-pontinia-hc-fondi-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270220T120000
+DTEND;TZID=Europe/Rome:20270220T125000
+SUMMARY:U14 M · BCC Roma Pontinia – HC Fondi
+LOCATION:Palasport Marica Bianchi - Pontinia
+DESCRIPTION:In trasferta\nCalendario completo: https://sharkencode80.github
+ .io/HC_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-cus-cassino-gaeta-u14m-hc-fondi-2-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270404T090000
+DTEND;TZID=Europe/Rome:20270404T095000
+SUMMARY:U14 M · CUS Cassino Gaeta U14M – HC Fondi
+LOCATION:Palasport Marica Bianchi - Pontinia
+DESCRIPTION:In trasferta\nCalendario completo: https://sharkencode80.github
+ .io/HC_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-hc-fondi-hc-roma-2-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270404T120000
+DTEND;TZID=Europe/Rome:20270404T125000
+SUMMARY:U14 M · HC Fondi – HC Roma
+LOCATION:Palasport Marica Bianchi - Pontinia
+DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
+ C_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-hc-fondi-bcc-roma-pontinia-2-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270410T090000
+DTEND;TZID=Europe/Rome:20270410T095000
+SUMMARY:U14 M · HC Fondi – BCC Roma Pontinia
+LOCATION:Tensostruttura - Fondi
+DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
+ C_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-hc-fondi-cus-cassino-gaeta-u14m-2-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270410T120000
+DTEND;TZID=Europe/Rome:20270410T125000
+SUMMARY:U14 M · HC Fondi – CUS Cassino Gaeta U14M
+LOCATION:Tensostruttura - Fondi
+DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
+ C_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-hc-roma-hc-fondi-2-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270508T090000
+DTEND;TZID=Europe/Rome:20270508T095000
+SUMMARY:U14 M · HC Roma – HC Fondi
+LOCATION:Palivesport Center - Roma
+DESCRIPTION:In trasferta\nCalendario completo: https://sharkencode80.github
+ .io/HC_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+BEGIN:VEVENT
+UID:u14m-bcc-roma-pontinia-hc-fondi-2-u14m@hcfondi2627
+DTSTAMP:20261130T185400Z
+DTSTART;TZID=Europe/Rome:20270508T100000
+DTEND;TZID=Europe/Rome:20270508T105000
+SUMMARY:U14 M · BCC Roma Pontinia – HC Fondi
+LOCATION:Palivesport Center - Roma
+DESCRIPTION:In trasferta\nCalendario completo: https://sharkencode80.github
+ .io/HC_Fondi_26_27/
+URL:https://sharkencode80.github.io/HC_Fondi_26_27/
+CATEGORIES:U14 M
+END:VEVENT
+END:VCALENDAR

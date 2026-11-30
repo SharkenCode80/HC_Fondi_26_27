@@ -25,7 +25,7 @@ dal codice società FIGH "0031", non dal nome (che cambia tra i gironi).
 Selezione Talenti e finali non sono sul sito FIGH Area 7 e non vengono
 controllati.
 
-U14 F: campionato a concentramento (tre squadre nello stesso impianto). La
+U14 F e U14 M: campionati a concentramento (tre o quattro squadre nello stesso impianto). La
 FIGH può mettere HC Fondi "in casa" anche in una gara giocata fuori Fondi, e
 calendario.json tiene lo stesso ordine delle squadre: per casa/ospite e per il
 verso del punteggio conta chi è la squadra di casa (home), non il campo "gir"
@@ -43,10 +43,11 @@ GIRONI = {
     "under-16-maschile-area-7": "u16m",
     "under-18-16-femminile-area-7-girone-unic": None,
     "under-14-femminile-area-7-girone-unico": "u14",
+    "under-14-maschile-area-7-girone-lazio": "u14m",
 }
 COD_FONDI = "0031"
 FONDI_NOME = "HC FONDI"              # nome di HC Fondi in calendario.json (fondiTeam)
-CATEGORIE = {"serieb", "u16m", "u16f", "u18f", "u14", "interna"}   # quelle presenti sul sito
+CATEGORIE = {"serieb", "u16m", "u16f", "u18f", "u14", "u14m", "interna"}   # quelle presenti sul sito
 FILE_CAL_FIGH = "calendario-FIGH.json"
 FILE_RIS_FIGH = "risultati-FIGH.json"
 

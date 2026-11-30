@@ -48,6 +48,7 @@ PAGINE = {
         gara("7", "06/12/2026", "12.00", FONDI16, FONDI18),
     ]),
     "under-14-femminile-area-7-girone-unico": pagina("U14 F", []),   # gare nel test dedicato
+    "under-14-maschile-area-7-girone-lazio": pagina("U14 M", []),
 }
 
 # U14 F a concentramento: a Gaeta HC Fondi gioca una gara da ospite e una "in casa"

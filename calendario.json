@@ -2,9 +2,9 @@
   "event": {
     "title": "HC Fondi Campionati 26-27",
     "eyebrow": "HC Fondi · Stagione 2026/2027",
-    "subtitle": "03/11/2026 – 30/06/2027 · Serie B · U18 F · U16 F · U16 M · U14 F",
-    "source": "Calendario_HC_Fondi_2026_2027_completo 24 11 2026.xlsx",
-    "updated": "24/11/2026 16:02"
+    "subtitle": "03/11/2026 – 30/06/2027 · Serie B · U18 F · U16 F · U16 M · U14 F · U14 M",
+    "source": "Calendario_HC_Fondi_2026_2027_completo 30 11 2026.xlsx",
+    "updated": "30/11/2026 18:54"
   },
   "fondiTeam": "HC Fondi",
   "year": 2026,
@@ -34,12 +34,14 @@
     "21/01",
     "22/01",
     "24/01",
+    "30/01",
     "31/01",
     "06/02",
     "07/02",
     "13/02",
     "14/02",
     "18/02",
+    "20/02",
     "21/02",
     "23/02",
     "28/02",
@@ -51,6 +53,7 @@
     "20/03",
     "21/03",
     "03/04",
+    "04/04",
     "10/04",
     "11/04",
     "15/04",
@@ -58,6 +61,7 @@
     "22/04",
     "25/04",
     "01/05",
+    "08/05",
     "15/05",
     "16/05",
     "23/05",
@@ -98,12 +102,14 @@
     "21/01": "GIO",
     "22/01": "VEN",
     "24/01": "DOM",
+    "30/01": "SAB",
     "31/01": "DOM",
     "06/02": "SAB",
     "07/02": "DOM",
     "13/02": "SAB",
     "14/02": "DOM",
     "18/02": "GIO",
+    "20/02": "SAB",
     "21/02": "DOM",
     "23/02": "MAR",
     "28/02": "DOM",
@@ -115,6 +121,7 @@
     "20/03": "SAB",
     "21/03": "DOM",
     "03/04": "SAB",
+    "04/04": "DOM",
     "10/04": "SAB",
     "11/04": "DOM",
     "15/04": "GIO",
@@ -122,6 +129,7 @@
     "22/04": "GIO",
     "25/04": "DOM",
     "01/05": "SAB",
+    "08/05": "SAB",
     "15/05": "SAB",
     "16/05": "DOM",
     "23/05": "DOM",
@@ -144,6 +152,7 @@
     "u16f": "U16 F",
     "u16m": "U16 M",
     "u14": "U14 F",
+    "u14m": "U14 M",
     "interna": "Gara interna",
     "sel": "Selezione Talenti"
   },
@@ -156,7 +165,8 @@
     "tensostruttura-fondi": "Tensostruttura - Fondi",
     "palasport-marica-bianchi-pontinia": "Palasport Marica Bianchi - Pontinia",
     "palamunicipio-roma": "Palamunicipio - Roma",
-    "palacasoria-domenico-d-alise-casoria": "PalaCasoria Domenico D'Alise - Casoria"
+    "palacasoria-domenico-d-alise-casoria": "PalaCasoria Domenico D'Alise - Casoria",
+    "palivesport-center-roma": "Palivesport Center - Roma"
   },
   "sigle": {
     "HC Fondi": "HCF",
@@ -179,7 +189,8 @@
     "PDO Handball Salerno 1985 U16F": "PDO",
     "THEO GAETA": "GSC",
     "PDO Handball Salerno 1985": "PDO",
-    "CUS Cassino Gaeta U14F": "GAE"
+    "CUS Cassino Gaeta U14F": "GAE",
+    "CUS Cassino Gaeta U14M": "GAE"
   },
   "mister": {
     "buffer": 30,
@@ -203,6 +214,10 @@
       "u14": {
         "tempo": 30,
         "pausa": 20
+      },
+      "u14m": {
+        "tempo": 20,
+        "pausa": 10
       },
       "interna": {
         "tempo": 30,
@@ -382,6 +397,28 @@
       "year": 2026
     },
     {
+      "id": "20261212-0900-u14m-gae-hcf",
+      "date": "12/12",
+      "time": "09.00",
+      "cat": "u14m",
+      "gir": "Trasferta",
+      "home": "CUS Cassino Gaeta U14M",
+      "away": "HC Fondi",
+      "venue": "impianto-sportivo-polivalente-palasport-gaeta",
+      "year": 2026
+    },
+    {
+      "id": "20261212-1100-u14m-hcf-hcr",
+      "date": "12/12",
+      "time": "11.00",
+      "cat": "u14m",
+      "gir": "Trasferta",
+      "home": "HC Fondi",
+      "away": "HC Roma",
+      "venue": "impianto-sportivo-polivalente-palasport-gaeta",
+      "year": 2026
+    },
+    {
       "id": "20261212-1800-serieb-hcf-gsc",
       "date": "12/12",
       "time": "18.00",
@@ -537,6 +574,28 @@
       "year": 2027
     },
     {
+      "id": "20270130-0900-u14m-hcf-brp",
+      "date": "30/01",
+      "time": "09.00",
+      "cat": "u14m",
+      "gir": "Casa",
+      "home": "HC Fondi",
+      "away": "BCC Roma Pontinia",
+      "venue": "tensostruttura-fondi",
+      "year": 2027
+    },
+    {
+      "id": "20270130-1000-u14m-hcf-gae",
+      "date": "30/01",
+      "time": "10.00",
+      "cat": "u14m",
+      "gir": "Casa",
+      "home": "HC Fondi",
+      "away": "CUS Cassino Gaeta U14M",
+      "venue": "tensostruttura-fondi",
+      "year": 2027
+    },
+    {
       "id": "20270131-sel-selezione-dei-talenti-fondi",
       "date": "31/01",
       "time": "",
@@ -623,6 +682,28 @@
       "home": "HC Fondi",
       "away": "ASD Handball Flavioni U18F",
       "venue": "fondi-palasport-fondi",
+      "year": 2027
+    },
+    {
+      "id": "20270220-1000-u14m-hcr-hcf",
+      "date": "20/02",
+      "time": "10.00",
+      "cat": "u14m",
+      "gir": "Trasferta",
+      "home": "HC Roma",
+      "away": "HC Fondi",
+      "venue": "palasport-marica-bianchi-pontinia",
+      "year": 2027
+    },
+    {
+      "id": "20270220-1200-u14m-brp-hcf",
+      "date": "20/02",
+      "time": "12.00",
+      "cat": "u14m",
+      "gir": "Trasferta",
+      "home": "BCC Roma Pontinia",
+      "away": "HC Fondi",
+      "venue": "palasport-marica-bianchi-pontinia",
       "year": 2027
     },
     {
@@ -804,6 +885,50 @@
       "year": 2027
     },
     {
+      "id": "20270404-0900-u14m-gae-hcf",
+      "date": "04/04",
+      "time": "09.00",
+      "cat": "u14m",
+      "gir": "Trasferta",
+      "home": "CUS Cassino Gaeta U14M",
+      "away": "HC Fondi",
+      "venue": "palasport-marica-bianchi-pontinia",
+      "year": 2027
+    },
+    {
+      "id": "20270404-1200-u14m-hcf-hcr",
+      "date": "04/04",
+      "time": "12.00",
+      "cat": "u14m",
+      "gir": "Trasferta",
+      "home": "HC Fondi",
+      "away": "HC Roma",
+      "venue": "palasport-marica-bianchi-pontinia",
+      "year": 2027
+    },
+    {
+      "id": "20270410-0900-u14m-hcf-brp",
+      "date": "10/04",
+      "time": "09.00",
+      "cat": "u14m",
+      "gir": "Casa",
+      "home": "HC Fondi",
+      "away": "BCC Roma Pontinia",
+      "venue": "tensostruttura-fondi",
+      "year": 2027
+    },
+    {
+      "id": "20270410-1200-u14m-hcf-gae",
+      "date": "10/04",
+      "time": "12.00",
+      "cat": "u14m",
+      "gir": "Casa",
+      "home": "HC Fondi",
+      "away": "CUS Cassino Gaeta U14M",
+      "venue": "tensostruttura-fondi",
+      "year": 2027
+    },
+    {
       "id": "20270410-1800-serieb-hcf-hcr",
       "date": "10/04",
       "time": "18.00",
@@ -901,6 +1026,28 @@
       "home": "ASD HELIOS SPORTING CLUB",
       "away": "HC Fondi",
       "venue": "palacasoria-domenico-d-alise-casoria",
+      "year": 2027
+    },
+    {
+      "id": "20270508-0900-u14m-hcr-hcf",
+      "date": "08/05",
+      "time": "09.00",
+      "cat": "u14m",
+      "gir": "Trasferta",
+      "home": "HC Roma",
+      "away": "HC Fondi",
+      "venue": "palivesport-center-roma",
+      "year": 2027
+    },
+    {
+      "id": "20270508-1000-u14m-brp-hcf",
+      "date": "08/05",
+      "time": "10.00",
+      "cat": "u14m",
+      "gir": "Trasferta",
+      "home": "BCC Roma Pontinia",
+      "away": "HC Fondi",
+      "venue": "palivesport-center-roma",
       "year": 2027
     },
     {

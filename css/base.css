@@ -43,6 +43,7 @@
   --u16f:#1D4ED8;    --u16f-t:#E7EDFD;
   --u16m:#B45309;    --u16m-t:#FDF0DD;
   --u14:#6D28D9;     --u14-t:#EEE7FB;
+  --u14m:#4D7C0F;    --u14m-t:#EEF5E0;
   --interna:#0F766E; --interna-t:#E1F1EF;
   --sel:#475569;     --sel-t:#ECEFF3;
 
@@ -140,6 +141,7 @@ h1{
 .dot.u16f{background:var(--u16f)}
 .dot.u16m{background:var(--u16m)}
 .dot.u14{background:var(--u14)}
+.dot.u14m{background:var(--u14m)}
 .dot.interna{background:var(--interna)}
 .dot.sel{background:var(--sel)}
 
@@ -226,6 +228,7 @@ tbody tr:nth-child(even) td{background:var(--row-alt)}
 .m.u16f   {border-left-color:var(--u16f)}    .m.u16f    .cat{background:var(--u16f-t);   color:var(--u16f)}
 .m.u16m   {border-left-color:var(--u16m)}    .m.u16m    .cat{background:var(--u16m-t);   color:var(--u16m)}
 .m.u14    {border-left-color:var(--u14)}     .m.u14     .cat{background:var(--u14-t);    color:var(--u14)}
+.m.u14m   {border-left-color:var(--u14m)}    .m.u14m    .cat{background:var(--u14m-t);   color:var(--u14m)}
 .m.interna{border-left-color:var(--interna)} .m.interna .cat{background:var(--interna-t);color:var(--interna)}
 .m.sel    {border-left-color:var(--sel)}     .m.sel     .cat{background:var(--sel-t);    color:var(--sel)}
 
@@ -296,6 +299,7 @@ dialog.sheet[open]{animation:sheet-up .2s ease-out}
 .sheet.serieb .sh{border-left-color:var(--serieb)}  .sheet.u18f .sh{border-left-color:var(--u18f)}
 .sheet.u16f .sh{border-left-color:var(--u16f)}      .sheet.u16m .sh{border-left-color:var(--u16m)}
 .sheet.u14 .sh{border-left-color:var(--u14)}        .sheet.interna .sh{border-left-color:var(--interna)}
+.sheet.u14m .sh{border-left-color:var(--u14m)}
 .sheet.sel .sh{border-left-color:var(--sel)}
 .sheet .x{
   position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;

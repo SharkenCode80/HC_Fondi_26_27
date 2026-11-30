@@ -16,6 +16,9 @@ La squadra di casa e' HC Fondi con CASA, l'avversario con TRASFERTA. Se la
 seconda riga indica le due squadre ("HC Fondi vs PDO Handball Salerno 1985"),
 l'ordine e' quello scritto: serve per i concentramenti (U14 F), dove la FIGH
 puo' mettere HC Fondi in casa anche in una gara giocata fuori Fondi.
+Piu' partite nello stesso giorno possono stare nella stessa cella, separate da una
+riga vuota (es. le due gare di un concentramento U14 M).
+Categorie: "U14F"/"U14 F" -> u14 (U14 femminile), "U14M"/"U14 M" -> u14m.
 Le celle senza orario (es. "Selezione dei Talenti - Salerno", "Finali U16",
 "Misano - Under 14") diventano eventi senza orario (time = "").
 
@@ -39,12 +42,13 @@ DOW1 = ["L", "M", "M", "G", "V", "S", "D"]          # lettera usata nella colonn
 
 # categorie: codice -> etichetta (l'ordine e' quello dei filtri nella pagina)
 CATEGORIES = {"serieb": "Serie B", "u18f": "U18 F", "u16f": "U16 F", "u16m": "U16 M",
-              "u14": "U14 F", "interna": "Gara interna", "sel": "Selezione Talenti"}
+              "u14": "U14 F", "u14m": "U14 M", "interna": "Gara interna", "sel": "Selezione Talenti"}
 # durate (minuti) per la modalita' Mister: totale = 2*tempo + pausa.
 # Solo valori di partenza: se calendario.json esiste gia', si tengono le sue durate.
 DURATE = {"serieb": {"tempo": 30, "pausa": 10}, "u18f": {"tempo": 30, "pausa": 10},
           "u16f": {"tempo": 25, "pausa": 10}, "u16m": {"tempo": 25, "pausa": 10},
-          "u14": {"tempo": 20, "pausa": 10}, "interna": {"tempo": 30, "pausa": 10},
+          "u14": {"tempo": 20, "pausa": 10}, "u14m": {"tempo": 20, "pausa": 10},
+          "interna": {"tempo": 30, "pausa": 10},
           "sel": {"tempo": 0, "pausa": 0}}
 
 # impianti scritti in modi diversi nell'Excel ma che sono lo stesso posto:
@@ -69,6 +73,8 @@ def cat_code(label):
         return "u18f"
     if "U16" in s:
         return "u16f" if s.endswith("F") or "U16F" in s or s == "FINALIU16" else "u16m"
+    if "U14M" in s or "UNDER14M" in s:
+        return "u14m"                  # "U14M – 09:00 – ..." (la chiave "u14" resta la U14 F)
     if "UNDER14" in s or "U14" in s:
         return "u14"
     return None
@@ -150,13 +156,16 @@ def convert(xlsx):
             d = datetime.date(year, month, int(day))
             if g and DOW1[d.weekday()] != str(g).strip().upper():
                 warnings.append(f"{d:%d/%m/%Y}: giorno '{g}' nel file, ma e' {DOW[d.weekday()]}")
-            rec = parse_cell(text)
-            if not rec["cat"]:
-                warnings.append(f"{d:%d/%m/%Y}: categoria non riconosciuta in {text!r}")
-                continue
-            rec["date"] = f"{d:%d/%m}"
-            rec["_d"] = d
-            matches.append(rec)
+            # piu' partite nella stessa cella: blocchi separati da una riga vuota
+            # (es. le due gare di un concentramento nello stesso giorno)
+            for blocco in re.split(r"\n\s*\n", str(text).strip()):
+                rec = parse_cell(blocco)
+                if not rec["cat"]:
+                    warnings.append(f"{d:%d/%m/%Y}: categoria non riconosciuta in {blocco!r}")
+                    continue
+                rec["date"] = f"{d:%d/%m}"
+                rec["_d"] = d
+                matches.append(rec)
 
     matches.sort(key=lambda m: (m["_d"], m["time"] or "00.00", m["cat"]))
 
@@ -191,7 +200,7 @@ def convert(xlsx):
         "event": {
             "title": "HC Fondi Campionati 26-27",
             "eyebrow": "HC Fondi · Stagione 2026/2027",
-            "subtitle": f"{start:%d/%m/%Y} – {end:%d/%m/%Y} · Serie B · U18 F · U16 F · U16 M · U14 F",
+            "subtitle": f"{start:%d/%m/%Y} – {end:%d/%m/%Y} · Serie B · U18 F · U16 F · U16 M · U14 F · U14 M",
             "source": os.path.basename(xlsx),
             "updated": datetime.datetime.now().strftime("%d/%m/%Y %H:%M"),
         },

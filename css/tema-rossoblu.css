@@ -4,7 +4,7 @@
    a strisce verticali rosso/blu che richiama la maglia del club.
    Per regolare le tonalità basta cambiare --rosso e --blu qui sotto.
    ========================================================================== */
-@import url("base.css?v=2.7.0");
+@import url("base.css?v=2.8.0");
 
 :root{
   /* colori del club */
@@ -34,6 +34,7 @@
   --u16f:#0284C7;       --u16f-t:#E0F2FB;
   --u16m:#B45309;       --u16m-t:#FDF0DD;
   --u14:#6D28D9;        --u14-t:#EEE7FB;
+  --u14m:#4D7C0F;       --u14m-t:#EEF5E0;
   --interna:#0F766E;    --interna-t:#E1F1EF;
   --sel:#475569;        --sel-t:#ECEFF3;
 

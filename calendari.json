@@ -6,7 +6,7 @@
       "label": "Tutte le partite",
       "note": "tutte le categorie ed eventi",
       "file": "calendario.ics",
-      "count": 78,
+      "count": 90,
       "all": true
     },
     {
@@ -43,6 +43,13 @@
       "note": "",
       "file": "calendario-u14.ics",
       "count": 14
+    },
+    {
+      "key": "u14m",
+      "label": "U14 M",
+      "note": "",
+      "file": "calendario-u14m.ics",
+      "count": 12
     },
     {
       "key": "sel",

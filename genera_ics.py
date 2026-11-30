@@ -33,6 +33,7 @@ PER_CATEGORIA = {
     "u16f":   ["u16f", "interna"],
     "u16m":   ["u16m"],
     "u14":    ["u14"],
+    "u14m":   ["u14m"],
     "sel":    ["sel"],
 }
 NOTE = {"u18f": "con le gare interne", "u16f": "con le gare interne"}

@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HC Fondi Campionati 26-27</title>
 <!-- sceglie in automatico la versione completa o cellulare (vedi js/vista.js) -->
-<script src="js/vista.js?v=2.7.0"></script>
-<script src="js/sincronizza-aiuto.js?v=2.7.0" defer></script>
-<script src="js/dettagli.js?v=2.7.0"></script>
-<script src="js/aggiornamento.js?v=2.7.0"></script>
+<script src="js/vista.js?v=2.8.0"></script>
+<script src="js/sincronizza-aiuto.js?v=2.8.0" defer></script>
+<script src="js/dettagli.js?v=2.8.0"></script>
+<script src="js/aggiornamento.js?v=2.8.0"></script>
 <!-- ===== STILE =====
      Tutto l'aspetto della pagina è nei file della cartella css/.
      Per cambiare tema sostituisci il nome del file qui sotto con uno di:
        css/tema-classico.css  css/tema-scuro.css  css/tema-arancio.css
        css/tema-minimal.css   css/tema-compatto.css
 -->
-<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.7.0" id="tema">
+<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.8.0" id="tema">
 </head>
 <body>
 <div class="wrap">
@@ -61,7 +61,7 @@ let DAY_YEAR={};           // "GG/MM" -> anno (la stagione è a cavallo di due a
 let RES={}, RES_ID={};
 const state = { cats:{}, month:"", mister:false };
 
-const FALLBACK_DUR = { serieb:70, u18f:70, u16f:60, u16m:60, u14:50, interna:70, sel:0 };
+const FALLBACK_DUR = { serieb:70, u18f:70, u16f:60, u16m:60, u14:50, u14m:50, interna:70, sel:0 };
 let CAT_TOTAL = {};
 let BUFFER = 30;
 const STORE_KEY = "hcfondi2627_mister";
