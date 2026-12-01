@@ -1,23 +1,6 @@
-# file temporanei di Excel/Office (file aperto)
-~$*
-# Excel del calendario, backup e PDF FIGH: dati personali, mai nel repository
-Documenti/
-*.xlsx
 # macOS
 .DS_Store
-# Python
-__pycache__/
-*.pyc
-# mockup di progettazione (non fanno parte del sito)
-mockup/
-# sincronizzazione Google: chiavi, token e configurazione non vanno MAI nel repository
-# (di norma stanno in ~/.config/calendario-sync/, questi sono solo per sicurezza)
-client_secret*.json
-*service-account*.json
-*-key.json
-token.json
-credentials.json
-.calendario-sync/
-calendario-sync/
-# copie dei dati FIGH scaricate da verifica_figh.py (opzione 1): temporanee, non vanno pubblicate
-*-FIGH.json
+# file temporanei di Excel/Office
+~$*
+# file .tmp lasciati da una scrittura interrotta
+*.tmp
