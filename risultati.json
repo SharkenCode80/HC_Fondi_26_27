@@ -1,4 +1,6 @@
 {
+  "usa_solo_questo_file": false,
+  "_come_si_usa": "Emergenza: se il servizio risultati (Cloudflare) ha problemi o dati sbagliati, metti \"usa_solo_questo_file\": true e correggi qui i risultati. Le pagine leggono solo questo file, come prima del servizio, e l'archivio orario non lo sovrascrive. Rimetti false per tornare al servizio. Valori: true / false, senza virgolette.",
   "updated": "29/11/2026 00:10",
   "source": "inserimento manuale",
   "results": [

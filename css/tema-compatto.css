@@ -3,7 +3,7 @@
    entrano più giornate nello schermo (comodo sullo smartphone).
    Colori come il tema classico.
    ========================================================================== */
-@import url("base.css?v=2.9.1");
+@import url("base.css?v=2.9.2");
 
 :root{
   --col-min:150px;

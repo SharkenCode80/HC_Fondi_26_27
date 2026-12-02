@@ -30,14 +30,18 @@
    i risultati si leggono da lì (lettura pubblica, nessuna credenziale nella
    pagina) e durante le partite si controlla ogni 15 secondi; se il servizio non
    risponde si usa risultati.json di GitHub Pages, come prima.
+   Interruttore di emergenza: con "usa_solo_questo_file": true in risultati.json le
+   pagine usano solo quel file anche se il servizio risponde (correzioni a mano su
+   GitHub, come prima del servizio). risultati.json si legge sempre, insieme al servizio.
    Aggiornamento.scaricaRisultati() -> Promise(testo JSON o null), usata anche
    dalle pagine per il primo caricamento.
    ========================================================================== */
 (function(){
   // indirizzo del servizio risultati, es. "https://hcf-risultati.<account>.workers.dev":
   // attributo data-servizio sul tag <script> (pagine di prova), altrimenti questa costante
-  // (vuoto = solo risultati.json di GitHub Pages)
-  var SERVIZIO_PREDEFINITO = "";
+  // (vuoto = solo risultati.json di GitHub Pages). In produzione dal 02/12/2026; per tornare
+  // al solo file senza toccare il codice: "usa_solo_questo_file": true in risultati.json
+  var SERVIZIO_PREDEFINITO = "https://hcf-risultati.hcfondi.workers.dev";
   var tag = document.currentScript;
   var SERVIZIO = ((tag && tag.getAttribute("data-servizio")) || SERVIZIO_PREDEFINITO).replace(/\/+$/, "");
   var MINUTO = 60 * 1000;
@@ -74,21 +78,34 @@
       .then(function(r){ return r.ok ? r.text() : null; });
   }
 
-  // risultati: prima il servizio, poi (se non risponde o la risposta non va) risultati.json
+  // "usa_solo_questo_file": true in risultati.json = emergenza, il servizio non si usa
+  function soloFile(testo){
+    try{ return JSON.parse(testo).usa_solo_questo_file === true; }catch(e){ return false; }
+  }
+
+  // risultati: il servizio, oppure risultati.json se il servizio non risponde, se la risposta
+  // non va o se il file dice "usa_solo_questo_file" (i due si scaricano insieme)
   function scaricaRisultati(){
-    var diRiserva = function(){ return scarica("risultati.json").catch(function(){ return null; }); };
-    if(!SERVIZIO) return diRiserva();
+    var file = scarica("risultati.json").catch(function(){ return null; });
+    if(!SERVIZIO) return file;
     var ctrl = typeof AbortController === "function" ? new AbortController() : null;
     var t = ctrl ? setTimeout(function(){ ctrl.abort(); }, ATTESA_SERVIZIO) : null;
-    return fetch(SERVIZIO + "/v1/risultati", {cache:"no-store", signal: ctrl ? ctrl.signal : undefined})
+    var servizio = fetch(SERVIZIO + "/v1/risultati", {cache:"no-store", signal: ctrl ? ctrl.signal : undefined})
       .then(function(r){ return r.ok ? r.text() : null; })
       .then(function(testo){
         clearTimeout(t);
-        if(testo === null) return diRiserva();
+        if(testo === null) return null;
         var dati = JSON.parse(testo);
-        return Array.isArray(dati.results) && dati.results.length ? testo : diRiserva();
+        return Array.isArray(dati.results) && dati.results.length ? testo : null;
       })
-      .catch(function(){ clearTimeout(t); return diRiserva(); });
+      .catch(function(){ clearTimeout(t); return null; });
+    return file.then(function(testoFile){
+      if(testoFile !== null && soloFile(testoFile)){
+        if(ctrl) ctrl.abort();
+        return testoFile;
+      }
+      return servizio.then(function(testo){ return testo !== null ? testo : testoFile; });
+    });
   }
 
   function controlla(){
