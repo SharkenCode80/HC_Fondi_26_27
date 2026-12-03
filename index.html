@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HC Fondi Campionati 26-27</title>
 <!-- sceglie in automatico la versione completa o cellulare (vedi js/vista.js) -->
-<script src="js/vista.js?v=2.9.2"></script>
-<script src="js/sincronizza-aiuto.js?v=2.9.2" defer></script>
-<script src="js/dettagli.js?v=2.9.2"></script>
-<script src="js/aggiornamento.js?v=2.9.2"></script>
-<script src="js/visite.js?v=2.9.2" defer></script>
+<script src="js/vista.js?v=2.10.0"></script>
+<script src="js/sincronizza-aiuto.js?v=2.10.0" defer></script>
+<script src="js/dettagli.js?v=2.10.0"></script>
+<script src="js/aggiornamento.js?v=2.10.0"></script>
+<script src="js/visite.js?v=2.10.0" defer></script>
 <!-- ===== STILE =====
      Tutto l'aspetto della pagina è nei file della cartella css/.
      Per cambiare tema sostituisci il nome del file qui sotto con uno di:
        css/tema-classico.css  css/tema-scuro.css  css/tema-arancio.css
        css/tema-minimal.css   css/tema-compatto.css
 -->
-<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.9.2" id="tema">
+<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.10.0" id="tema">
 </head>
 <body>
 <div class="wrap">
@@ -62,7 +62,7 @@ let DAY_YEAR={};           // "GG/MM" -> anno (la stagione è a cavallo di due a
 let RES={}, RES_ID={};
 const state = { cats:{}, month:"", mister:false };
 
-const FALLBACK_DUR = { serieb:70, u18f:70, u16f:60, u16m:60, u14:50, u14m:50, interna:70, sel:0 };
+const FALLBACK_DUR = { serieb:70, u18f:70, u16f:70, u16m:60, u14:50, u14m:50, interna:70, sel:0 };
 let CAT_TOTAL = {};
 let BUFFER = 30;
 const STORE_KEY = "hcfondi2627_mister";
@@ -224,37 +224,48 @@ function computeConflicts(){
 function renderMisterPanel(){
   const p = document.getElementById("mister-panel");
   let html = `<span class="mp-title">Durata stimata (min)</span>`;
-  Object.keys(CAT).filter(c=>c!=="sel").forEach(c=>{
+  gruppiCategorie(Object.keys(CAT).filter(c=>c!=="sel")).forEach(g=>{
+    const c = g[0];
     html += `<label><span class="dot ${c}"></span>${CAT[c]}
-      <input type="number" class="catdur" data-cat="${c}" min="10" max="180" step="5" value="${getDur(c)}"></label>`;
+      <input type="number" class="catdur" data-cat="${g.join(" ")}" min="10" max="180" step="5" value="${getDur(c)}"></label>`;
   });
   html += `<label>Margine <input type="number" id="buffer" min="0" max="240" step="5" value="${BUFFER}"></label>
     <span class="mp-note">tempo minimo tra la fine di una gara e l'inizio della successiva (spostamenti inclusi)</span>`;
   p.innerHTML = html;
   p.addEventListener("input", e=>{
     if(e.target.id==="buffer") BUFFER = Math.max(0, +e.target.value || 0);
-    else if(e.target.classList.contains("catdur")) catDur[e.target.dataset.cat] = Math.max(5, +e.target.value || 0);
+    else if(e.target.classList.contains("catdur")) e.target.dataset.cat.split(" ").forEach(c=> catDur[c] = Math.max(5, +e.target.value || 0));
     else return;
     saveDur(); computeConflicts();
   });
 }
 
+// categorie con la stessa etichetta (es. U16F, U18F e gare interne = "U16-18 F"):
+// un solo pulsante, che vale per tutti i codici del gruppo (data-cat="u18f u16f interna")
+function gruppiCategorie(codici){
+  const g = {};
+  codici.forEach(c=> (g[CAT[c]] = g[CAT[c]] || []).push(c));
+  return Object.values(g);
+}
 // clic su una categoria: con tutte attive resta solo quella; poi ogni clic accende o
 // spegne una categoria; se si spengono tutte, tornano tutte attive
-function scegliCategoria(box, c){
-  const chips = [...box.querySelectorAll(".chip[data-cat]")], tutte = chips.map(b=> b.dataset.cat);
-  if(tutte.every(k=> state.cats[k])) tutte.forEach(k=> state.cats[k] = (k===c));
+function scegliCategoria(box, chip){
+  const chips = [...box.querySelectorAll(".chip[data-cat]")];
+  const codici = b=> b.dataset.cat.split(" ");
+  const acceso = b=> codici(b).every(k=> state.cats[k]);
+  const metti = (b, v)=> codici(b).forEach(k=> state.cats[k] = v);
+  if(chips.every(acceso)) chips.forEach(b=> metti(b, b===chip));
   else {
-    state.cats[c] = !state.cats[c];
-    if(!tutte.some(k=> state.cats[k])) tutte.forEach(k=> state.cats[k] = true);
+    metti(chip, !acceso(chip));
+    if(!chips.some(acceso)) chips.forEach(b=> metti(b, true));
   }
-  chips.forEach(b=> b.setAttribute("aria-pressed", String(!!state.cats[b.dataset.cat])));
+  chips.forEach(b=> b.setAttribute("aria-pressed", String(acceso(b))));
 }
 function buildControls(){
   const box = document.getElementById("controls");
   let html = `<button class="chip mister-btn" data-role="mister" aria-pressed="false">📋 Mister</button><span class="sep"></span>`;
-  Object.keys(CAT).forEach(c=>{
-    html += `<button class="chip" data-cat="${c}" aria-pressed="true"><span class="dot ${c}"></span>${CAT[c]}</button>`;
+  gruppiCategorie(Object.keys(CAT)).forEach(g=>{
+    html += `<button class="chip" data-cat="${g.join(" ")}" aria-pressed="true"><span class="dot ${g[0]}"></span>${CAT[g[0]]}</button>`;
   });
   box.innerHTML = html;
   box.addEventListener("click", e=>{
@@ -264,7 +275,7 @@ function buildControls(){
       btn.setAttribute("aria-pressed", String(state.mister));
       document.body.classList.toggle("mister", state.mister);
     }
-    else scegliCategoria(box, btn.dataset.cat);
+    else scegliCategoria(box, btn);
     updateView();
   });
 
@@ -388,7 +399,9 @@ async function init(){
     const y0 = +(data.start||"").slice(6,10) || data.year || new Date().getFullYear();
     const m0 = +(data.start||"").slice(3,5) || 1;
     D.forEach(m=>{ DAY_YEAR[m.date] = m.year || (+m.date.slice(3,5) >= m0 ? y0 : y0+1); });
-    DAYS = DAYS.filter(d=> DAY_YEAR[d]).sort((a,b)=> dayNum(a)-dayNum(b));
+    // giornate dalle partite (non solo da "days"): una data cambiata a mano compare comunque
+    DAYS = Object.keys(DAY_YEAR).sort((a,b)=> dayNum(a)-dayNum(b));
+    DAYS.forEach(d=>{ if(!DOW[d]) DOW[d] = ["DOM","LUN","MAR","MER","GIO","VEN","SAB"][new Date(DAY_YEAR[d], +d.slice(3,5)-1, +d.slice(0,2)).getDay()]; });
 
     const saved = loadDur();
     if(Number.isFinite(saved._buffer)) BUFFER = saved._buffer;

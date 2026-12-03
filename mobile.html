@@ -6,18 +6,18 @@
 <meta name="theme-color" content="#0B2A5B">
 <title>HC Fondi Campionati 26-27</title>
 <!-- sceglie in automatico la versione completa o cellulare (vedi js/vista.js) -->
-<script src="js/vista.js?v=2.9.2"></script>
-<script src="js/sincronizza-aiuto.js?v=2.9.2" defer></script>
-<script src="js/dettagli.js?v=2.9.2"></script>
-<script src="js/aggiornamento.js?v=2.9.2"></script>
-<script src="js/visite.js?v=2.9.2" defer></script>
+<script src="js/vista.js?v=2.10.0"></script>
+<script src="js/sincronizza-aiuto.js?v=2.10.0" defer></script>
+<script src="js/dettagli.js?v=2.10.0"></script>
+<script src="js/aggiornamento.js?v=2.10.0"></script>
+<script src="js/visite.js?v=2.10.0" defer></script>
 <!-- ===== STILE =====
      1) il tema (lo stesso di index.html): css/tema-classico.css, tema-scuro,
         tema-arancio, tema-minimal, tema-compatto, tema-rossoblu
      2) css/mobile.css: layout agenda per cellulare (sempre DOPO il tema)
 -->
-<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.9.2" id="tema">
-<link rel="stylesheet" href="css/mobile.css?v=2.9.2">
+<link rel="stylesheet" href="css/tema-rossoblu.css?v=2.10.0" id="tema">
+<link rel="stylesheet" href="css/mobile.css?v=2.10.0">
 </head>
 <body class="mobile">
 
@@ -108,10 +108,16 @@ function resLabel(o, r){
 }
 const resClass = (o, r) => o || (statoRisultato(r.status).finale ? "" : "live");
 
-// avversario mostrato nella card (per le gare interne: entrambe le squadre)
+// true se l'etichetta della categoria vale anche per altre (es. U16F e U18F = "U16-18 F"):
+// allora la card dice quale nostra squadra gioca
+const etichettaCondivisa = c => Object.keys(CAT).some(k=> k!==c && CAT[k]===CAT[c]);
+// avversario mostrato nella card (per le gare interne e le categorie raggruppate: entrambe le squadre)
 function opponentHTML(m){
   if(m.event) return esc(m.home);
-  if(isOurs(m.home) && isOurs(m.away)) return `${esc(m.home)} <span class="vs">vs</span> ${esc(m.away)}`;
+  if((isOurs(m.home) && isOurs(m.away)) || etichettaCondivisa(m.cat)){
+    const sq = n => isOurs(n) ? `<span class="fp">${esc(n)}</span>` : esc(n);
+    return `${sq(m.home)} <span class="vs">vs</span> ${sq(m.away)}`;
+  }
   return `<span class="vs">vs</span>${esc(isOurs(m.home) ? m.away : m.home)}`;
 }
 
@@ -165,16 +171,26 @@ function openSheet(i){
 }
 
 // ---------- filtri ----------
+// categorie con la stessa etichetta (es. U16F, U18F e gare interne = "U16-18 F"):
+// un solo pulsante, che vale per tutti i codici del gruppo (data-cat="u18f u16f interna")
+function gruppiCategorie(codici){
+  const g = {};
+  codici.forEach(c=> (g[CAT[c]] = g[CAT[c]] || []).push(c));
+  return Object.values(g);
+}
 // clic su una categoria: con tutte attive resta solo quella; poi ogni clic accende o
 // spegne una categoria; se si spengono tutte, tornano tutte attive
-function scegliCategoria(box, c){
-  const chips = [...box.querySelectorAll(".chip[data-cat]")], tutte = chips.map(b=> b.dataset.cat);
-  if(tutte.every(k=> state.cats[k])) tutte.forEach(k=> state.cats[k] = (k===c));
+function scegliCategoria(box, chip){
+  const chips = [...box.querySelectorAll(".chip[data-cat]")];
+  const codici = b=> b.dataset.cat.split(" ");
+  const acceso = b=> codici(b).every(k=> state.cats[k]);
+  const metti = (b, v)=> codici(b).forEach(k=> state.cats[k] = v);
+  if(chips.every(acceso)) chips.forEach(b=> metti(b, b===chip));
   else {
-    state.cats[c] = !state.cats[c];
-    if(!tutte.some(k=> state.cats[k])) tutte.forEach(k=> state.cats[k] = true);
+    metti(chip, !acceso(chip));
+    if(!chips.some(acceso)) chips.forEach(b=> metti(b, true));
   }
-  chips.forEach(b=> b.setAttribute("aria-pressed", String(!!state.cats[b.dataset.cat])));
+  chips.forEach(b=> b.setAttribute("aria-pressed", String(acceso(b))));
 }
 function buildControls(){
   const months = [...new Set(D.map(monthKey))];
@@ -187,11 +203,11 @@ function buildControls(){
   });
 
   const cbox = document.getElementById("cats");
-  cbox.innerHTML = Object.keys(CAT).filter(c=> D.some(m=>m.cat===c)).map(c=>
-    `<button type="button" class="chip" data-cat="${c}" aria-pressed="true"><span class="dot ${c}"></span>${esc(CAT[c])}</button>`).join("");
+  cbox.innerHTML = gruppiCategorie(Object.keys(CAT).filter(c=> D.some(m=>m.cat===c))).map(g=>
+    `<button type="button" class="chip" data-cat="${g.join(" ")}" aria-pressed="true"><span class="dot ${g[0]}"></span>${esc(CAT[g[0]])}</button>`).join("");
   cbox.addEventListener("click", e=>{
     const b = e.target.closest(".chip"); if(!b) return;
-    scegliCategoria(cbox, b.dataset.cat);
+    scegliCategoria(cbox, b);
     render();
   });
 }
@@ -289,6 +305,8 @@ async function init(){
     D = (data.matches||[]).map(m=> ({...m, year: m.year || (+m.date.slice(3,5) >= m0 ? y0 : y0+1)}))
       .sort((a,b)=> dayKey(a)-dayKey(b) || (a.time||"").localeCompare(b.time||""));
     DAYS = [...new Set(D.map(dayKey))];
+    // giorno della settimana anche per le date cambiate a mano (non ancora in "dow")
+    D.forEach(m=>{ if(!DOW[m.date]) DOW[m.date] = ["DOM","LUN","MAR","MER","GIO","VEN","SAB"][new Date(m.year, +m.date.slice(3,5)-1, +m.date.slice(0,2)).getDay()]; });
     Object.keys(CAT).forEach(c=> state.cats[c]=true);
     const dur = (data.mister||{}).durate || {};
     Object.keys(dur).forEach(c=> DUR[c] = 2*(+dur[c].tempo||0) + (+dur[c].pausa||0));

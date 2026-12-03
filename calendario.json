@@ -2,9 +2,9 @@
   "event": {
     "title": "HC Fondi Campionati 26-27",
     "eyebrow": "HC Fondi · Stagione 2026/2027",
-    "subtitle": "03/11/2026 – 30/06/2027 · Serie B · U18 F · U16 F · U16 M · U14 F · U14 M",
+    "subtitle": "03/11/2026 – 30/06/2027 · Serie B · U16-18 F · U16 M · U14 F · U14 M",
     "source": "Calendario_HC_Fondi_2026_2027_completo 30 11 2026.xlsx",
-    "updated": "30/11/2026 18:54"
+    "updated": "03/12/2026 20:41"
   },
   "fondiTeam": "HC Fondi",
   "year": 2026,
@@ -21,10 +21,10 @@
     "22/11",
     "28/11",
     "29/11",
-    "06/12",
     "10/12",
     "12/12",
     "13/12",
+    "15/12",
     "18/12",
     "20/12",
     "22/12",
@@ -89,10 +89,10 @@
     "22/11": "DOM",
     "28/11": "SAB",
     "29/11": "DOM",
-    "06/12": "DOM",
     "10/12": "GIO",
     "12/12": "SAB",
     "13/12": "DOM",
+    "15/12": "MAR",
     "18/12": "VEN",
     "20/12": "DOM",
     "22/12": "MAR",
@@ -148,12 +148,12 @@
   },
   "categories": {
     "serieb": "Serie B",
-    "u18f": "U18 F",
-    "u16f": "U16 F",
+    "u18f": "U16-18 F",
+    "u16f": "U16-18 F",
     "u16m": "U16 M",
     "u14": "U14 F",
     "u14m": "U14 M",
-    "interna": "Gara interna",
+    "interna": "U16-18 F",
     "sel": "Selezione Talenti"
   },
   "venues": {
@@ -190,7 +190,10 @@
     "THEO GAETA": "GSC",
     "PDO Handball Salerno 1985": "PDO",
     "CUS Cassino Gaeta U14F": "GAE",
-    "CUS Cassino Gaeta U14M": "GAE"
+    "CUS Cassino Gaeta U14M": "GAE",
+    "HC Fondi U16M": "HCF",
+    "HC Fondi U14F": "HCF",
+    "HC Fondi U14M": "HCF"
   },
   "mister": {
     "buffer": 30,
@@ -205,7 +208,7 @@
       },
       "u16f": {
         "tempo": 30,
-        "pausa": 20
+        "pausa": 10
       },
       "u16m": {
         "tempo": 30,
@@ -221,7 +224,7 @@
       },
       "interna": {
         "tempo": 30,
-        "pausa": 20
+        "pausa": 10
       },
       "sel": {
         "tempo": 0,
@@ -236,7 +239,7 @@
       "time": "18.00",
       "cat": "u16f",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16F",
       "away": "PDO Handball Salerno U16F",
       "venue": "fondi-palasport-fondi",
       "year": 2026
@@ -247,7 +250,7 @@
       "time": "18.00",
       "cat": "u16m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16M",
       "away": "BCC Roma Pontinia",
       "venue": "fondi-palasport-fondi",
       "year": 2026
@@ -269,7 +272,7 @@
       "time": "12.00",
       "cat": "u18f",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U18F",
       "away": "ASD Handball Flavioni U16F",
       "venue": "fondi-palasport-fondi",
       "year": 2026
@@ -281,7 +284,7 @@
       "cat": "u16m",
       "gir": "Trasferta",
       "home": "GENEA HANDBALL LANZARA 2012 A",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16M",
       "venue": "palestra-palumbo-salerno",
       "year": 2026
     },
@@ -292,7 +295,7 @@
       "cat": "u18f",
       "gir": "Trasferta",
       "home": "PDO Handball Salerno 1985 U16F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U18F",
       "venue": "palestra-palumbo-salerno",
       "year": 2026
     },
@@ -302,7 +305,7 @@
       "time": "18.00",
       "cat": "u16m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16M",
       "away": "GENEA HANDBALL LANZARA 2012 B",
       "venue": "fondi-palasport-fondi",
       "year": 2026
@@ -314,7 +317,7 @@
       "cat": "u16f",
       "gir": "Trasferta",
       "home": "ASD Handball Flavioni U18F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16F",
       "venue": "palazzetto-dello-sport-civitavecchia",
       "year": 2026
     },
@@ -324,7 +327,7 @@
       "time": "10.00",
       "cat": "u18f",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U18F",
       "away": "CUS Cassino Gaeta U16F",
       "venue": "fondi-palasport-fondi",
       "year": 2026
@@ -347,7 +350,7 @@
       "cat": "u16f",
       "gir": "Trasferta",
       "home": "CUS Cassino Gaeta U16F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16F",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2026
     },
@@ -358,7 +361,7 @@
       "cat": "u16m",
       "gir": "Trasferta",
       "home": "ASD PALLAMANOBENEVENTO23",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16M",
       "venue": "pala-valentino-ferrara-ex-paladua-benevento",
       "year": 2026
     },
@@ -375,23 +378,12 @@
       "year": 2026
     },
     {
-      "id": "20261206-1200-interna-hcf16-hcf18",
-      "date": "15/12",
-      "time": "18.00",
-      "cat": "interna",
-      "gir": "Casa",
-      "home": "HC Fondi U16F",
-      "away": "HC Fondi U18F",
-      "venue": "fondi-palasport-fondi",
-      "year": 2026
-    },
-    {
       "id": "20261210-1800-u16m-hcf-gaeb",
       "date": "10/12",
       "time": "18.00",
       "cat": "u16m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16M",
       "away": "CUS CASSINO GAETA BLU",
       "venue": "fondi-palasport-fondi",
       "year": 2026
@@ -403,7 +395,7 @@
       "cat": "u14m",
       "gir": "Trasferta",
       "home": "CUS Cassino Gaeta U14M",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14M",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2026
     },
@@ -413,7 +405,7 @@
       "time": "11.00",
       "cat": "u14m",
       "gir": "Trasferta",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14M",
       "away": "HC Roma",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2026
@@ -436,7 +428,7 @@
       "cat": "u14",
       "gir": "Trasferta",
       "home": "CUS Cassino Gaeta U14F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14F",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2026
     },
@@ -446,9 +438,20 @@
       "time": "11.00",
       "cat": "u14",
       "gir": "Trasferta",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14F",
       "away": "PDO Handball Salerno 1985",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
+      "year": 2026
+    },
+    {
+      "id": "20261206-1200-interna-hcf16-hcf18",
+      "date": "15/12",
+      "time": "18.00",
+      "cat": "interna",
+      "gir": "Casa",
+      "home": "HC Fondi U16F",
+      "away": "HC Fondi U18F",
+      "venue": "fondi-palasport-fondi",
       "year": 2026
     },
     {
@@ -458,7 +461,7 @@
       "cat": "u16f",
       "gir": "Trasferta",
       "home": "ASD Handball Flavioni U16F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16F",
       "venue": "palazzetto-dello-sport-civitavecchia",
       "year": 2026
     },
@@ -491,7 +494,7 @@
       "time": "15.00",
       "cat": "u18f",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U18F",
       "away": "ASD Handball Flavioni U18F",
       "venue": "fondi-palasport-fondi",
       "year": 2026
@@ -502,7 +505,7 @@
       "time": "10.00",
       "cat": "u16f",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16F",
       "away": "CUS Cassino Gaeta U16F",
       "venue": "fondi-palasport-fondi",
       "year": 2027
@@ -514,7 +517,7 @@
       "cat": "u16m",
       "gir": "Trasferta",
       "home": "CUS CASSINO GAETA NERO",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16M",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2027
     },
@@ -525,7 +528,7 @@
       "cat": "u16f",
       "gir": "Trasferta",
       "home": "PDO Handball Salerno 1985 U16F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16F",
       "venue": "palestra-palumbo-salerno",
       "year": 2027
     },
@@ -546,7 +549,7 @@
       "time": "18.00",
       "cat": "u16m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16M",
       "away": "ASD HELIOS SPORTING CLUB",
       "venue": "fondi-palasport-fondi",
       "year": 2027
@@ -558,7 +561,7 @@
       "cat": "u18f",
       "gir": "Trasferta",
       "home": "ASD Handball Flavioni U16F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U18F",
       "venue": "palazzetto-dello-sport-civitavecchia",
       "year": 2027
     },
@@ -568,7 +571,7 @@
       "time": "10.00",
       "cat": "u18f",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U18F",
       "away": "PDO Handball Salerno U16F",
       "venue": "fondi-palasport-fondi",
       "year": 2027
@@ -579,7 +582,7 @@
       "time": "09.00",
       "cat": "u14m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14M",
       "away": "BCC Roma Pontinia",
       "venue": "tensostruttura-fondi",
       "year": 2027
@@ -590,7 +593,7 @@
       "time": "10.00",
       "cat": "u14m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14M",
       "away": "CUS Cassino Gaeta U14M",
       "venue": "tensostruttura-fondi",
       "year": 2027
@@ -613,7 +616,7 @@
       "time": "15.00",
       "cat": "u14",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14F",
       "away": "PDO Handball Salerno 1985",
       "venue": "tensostruttura-fondi",
       "year": 2027
@@ -625,7 +628,7 @@
       "cat": "u14",
       "gir": "Casa",
       "home": "CUS Cassino Gaeta U14F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14F",
       "venue": "tensostruttura-fondi",
       "year": 2027
     },
@@ -636,7 +639,7 @@
       "cat": "u16m",
       "gir": "Trasferta",
       "home": "BCC ROMA PONTINIA",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16M",
       "venue": "palasport-marica-bianchi-pontinia",
       "year": 2027
     },
@@ -669,7 +672,7 @@
       "cat": "u18f",
       "gir": "Trasferta",
       "home": "CUS Cassino Gaeta U16F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U18F",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2027
     },
@@ -679,7 +682,7 @@
       "time": "18.00",
       "cat": "u16f",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16F",
       "away": "ASD Handball Flavioni U18F",
       "venue": "fondi-palasport-fondi",
       "year": 2027
@@ -691,7 +694,7 @@
       "cat": "u14m",
       "gir": "Trasferta",
       "home": "HC Roma",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14M",
       "venue": "palasport-marica-bianchi-pontinia",
       "year": 2027
     },
@@ -702,7 +705,7 @@
       "cat": "u14m",
       "gir": "Trasferta",
       "home": "BCC Roma Pontinia",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14M",
       "venue": "palasport-marica-bianchi-pontinia",
       "year": 2027
     },
@@ -747,7 +750,7 @@
       "cat": "u18f",
       "gir": "Trasferta",
       "home": "ASD Handball Flavioni U18F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U18F",
       "venue": "palazzetto-dello-sport-civitavecchia",
       "year": 2027
     },
@@ -757,7 +760,7 @@
       "time": "12.00",
       "cat": "u16f",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16F",
       "away": "ASD Handball Flavioni U16F",
       "venue": "fondi-palasport-fondi",
       "year": 2027
@@ -779,7 +782,7 @@
       "time": "14.00",
       "cat": "u14",
       "gir": "Trasferta",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14F",
       "away": "PDO Handball Salerno 1985",
       "venue": "palestra-palumbo-salerno",
       "year": 2027
@@ -791,7 +794,7 @@
       "cat": "u14",
       "gir": "Trasferta",
       "home": "CUS Cassino Gaeta U14F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14F",
       "venue": "palestra-palumbo-salerno",
       "year": 2027
     },
@@ -802,7 +805,7 @@
       "cat": "u16m",
       "gir": "Trasferta",
       "home": "GENEA HANDBALL LANZARA 2012 B",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16M",
       "venue": "palestra-palumbo-salerno",
       "year": 2027
     },
@@ -812,7 +815,7 @@
       "time": "18.00",
       "cat": "u16m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16M",
       "away": "GENEA HANDBALL LANZARA 2012 A",
       "venue": "fondi-palasport-fondi",
       "year": 2027
@@ -823,7 +826,7 @@
       "time": "17.30",
       "cat": "u16m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16M",
       "away": "ASD PALLAMANOBENEVENTO23",
       "venue": "fondi-palasport-fondi",
       "year": 2027
@@ -858,7 +861,7 @@
       "cat": "u14",
       "gir": "Trasferta",
       "home": "CUS Cassino Gaeta U14F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14F",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2027
     },
@@ -868,7 +871,7 @@
       "time": "11.00",
       "cat": "u14",
       "gir": "Trasferta",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14F",
       "away": "PDO Handball Salerno 1985",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2027
@@ -891,7 +894,7 @@
       "cat": "u14m",
       "gir": "Trasferta",
       "home": "CUS Cassino Gaeta U14M",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14M",
       "venue": "palasport-marica-bianchi-pontinia",
       "year": 2027
     },
@@ -901,7 +904,7 @@
       "time": "12.00",
       "cat": "u14m",
       "gir": "Trasferta",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14M",
       "away": "HC Roma",
       "venue": "palasport-marica-bianchi-pontinia",
       "year": 2027
@@ -912,7 +915,7 @@
       "time": "09.00",
       "cat": "u14m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14M",
       "away": "BCC Roma Pontinia",
       "venue": "tensostruttura-fondi",
       "year": 2027
@@ -923,7 +926,7 @@
       "time": "12.00",
       "cat": "u14m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14M",
       "away": "CUS Cassino Gaeta U14M",
       "venue": "tensostruttura-fondi",
       "year": 2027
@@ -946,7 +949,7 @@
       "cat": "u16m",
       "gir": "Trasferta",
       "home": "CUS CASSINO GAETA BLU",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16M",
       "venue": "impianto-sportivo-polivalente-palasport-gaeta",
       "year": 2027
     },
@@ -957,7 +960,7 @@
       "cat": "u14",
       "gir": "Trasferta",
       "home": "CUS Cassino Gaeta U14F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14F",
       "venue": "palestra-palumbo-salerno",
       "year": 2027
     },
@@ -967,7 +970,7 @@
       "time": "12.30",
       "cat": "u14",
       "gir": "Trasferta",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14F",
       "away": "PDO Handball Salerno 1985",
       "venue": "palestra-palumbo-salerno",
       "year": 2027
@@ -978,7 +981,7 @@
       "time": "18.00",
       "cat": "u16m",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U16M",
       "away": "CUS CASSINO GAETA NERO",
       "venue": "fondi-palasport-fondi",
       "year": 2027
@@ -1024,7 +1027,7 @@
       "cat": "u16m",
       "gir": "Trasferta",
       "home": "ASD HELIOS SPORTING CLUB",
-      "away": "HC Fondi",
+      "away": "HC Fondi U16M",
       "venue": "palacasoria-domenico-d-alise-casoria",
       "year": 2027
     },
@@ -1035,7 +1038,7 @@
       "cat": "u14m",
       "gir": "Trasferta",
       "home": "HC Roma",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14M",
       "venue": "palivesport-center-roma",
       "year": 2027
     },
@@ -1046,7 +1049,7 @@
       "cat": "u14m",
       "gir": "Trasferta",
       "home": "BCC Roma Pontinia",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14M",
       "venue": "palivesport-center-roma",
       "year": 2027
     },
@@ -1068,7 +1071,7 @@
       "cat": "u14",
       "gir": "Casa",
       "home": "CUS Cassino Gaeta U14F",
-      "away": "HC Fondi",
+      "away": "HC Fondi U14F",
       "venue": "tensostruttura-fondi",
       "year": 2027
     },
@@ -1078,7 +1081,7 @@
       "time": "11.30",
       "cat": "u14",
       "gir": "Casa",
-      "home": "HC Fondi",
+      "home": "HC Fondi U14F",
       "away": "PDO Handball Salerno 1985",
       "venue": "tensostruttura-fondi",
       "year": 2027

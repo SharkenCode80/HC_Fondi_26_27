@@ -40,11 +40,12 @@
   /* --- categorie (colore + tinta chiara) --- */
   --serieb:#15803D;  --serieb-t:#E3F4E8;
   --u18f:#BE185D;    --u18f-t:#FBE8F1;
-  --u16f:#1D4ED8;    --u16f-t:#E7EDFD;
+  /* U16F, U18F e gare interne: stesso campionato U16-18 F, stesso colore (2026/27) */
+  --u16f:var(--u18f); --u16f-t:var(--u18f-t);
   --u16m:#B45309;    --u16m-t:#FDF0DD;
   --u14:#6D28D9;     --u14-t:#EEE7FB;
   --u14m:#4D7C0F;    --u14m-t:#EEF5E0;
-  --interna:#0F766E; --interna-t:#E1F1EF;
+  --interna:var(--u18f); --interna-t:var(--u18f-t);
   --sel:#475569;     --sel-t:#ECEFF3;
 
   /* --- oggi / prossima giornata --- */

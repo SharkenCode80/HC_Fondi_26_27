@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//HC Fondi//Campionati 26-27//IT
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:HC Fondi · U16 F
+X-WR-CALNAME:HC Fondi U16F · U16-18 F
 X-WR-CALDESC:Partite HC Fondi stagione 2026/2027 - https://sharkencode80.gi
  thub.io/HC_Fondi_26_27/
 X-WR-TIMEZONE:Europe/Rome
@@ -28,186 +28,186 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:u16f-hc-fondi-pdo-handball-salerno-u16f-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20261103-1800-u16f-hcf-pdo-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20261103T180000
-DTEND;TZID=Europe/Rome:20261103T192000
-SUMMARY:U16 F · HC Fondi – PDO Handball Salerno U16F
+DTEND;TZID=Europe/Rome:20261103T191000
+SUMMARY:U16-18 F · HC Fondi U16F – PDO Handball Salerno U16F
 LOCATION:Fondi Palasport - Fondi
-DESCRIPTION:In casa\nRisultato: HC Fondi 28 – 20 PDO Handball Salerno U16
- F (FINE)\nCalendario completo: https://sharkencode80.github.io/HC_Fondi_26
- _27/
+DESCRIPTION:In casa\nRisultato: HC Fondi U16F 28 – 20 PDO Handball Salern
+ o U16F (FINE)\nCalendario completo: https://sharkencode80.github.io/HC_Fon
+ di_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-asd-handball-flavioni-u18f-hc-fondi-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20261120-1530-u16f-fla-hcf-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20261120T153000
-DTEND;TZID=Europe/Rome:20261120T165000
-SUMMARY:U16 F · ASD Handball Flavioni U18F – HC Fondi
+DTEND;TZID=Europe/Rome:20261120T164000
+SUMMARY:U16-18 F · ASD Handball Flavioni U18F – HC Fondi U16F
 LOCATION:Palazzetto dello Sport - Civitavecchia
 DESCRIPTION:In trasferta\nRisultato: ASD Handball Flavioni U18F 19 – 15 H
- C Fondi (FINE)\nCalendario completo: https://sharkencode80.github.io/HC_Fo
- ndi_26_27/
+ C Fondi U16F (FINE)\nCalendario completo: https://sharkencode80.github.io/
+ HC_Fondi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-cus-cassino-gaeta-u16f-hc-fondi-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20261128-1200-u16f-gae-hcf-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20261128T120000
-DTEND;TZID=Europe/Rome:20261128T132000
-SUMMARY:U16 F · CUS Cassino Gaeta U16F – HC Fondi
+DTEND;TZID=Europe/Rome:20261128T131000
+SUMMARY:U16-18 F · CUS Cassino Gaeta U16F – HC Fondi U16F
 LOCATION:Impianto Sportivo Polivalente Palasport - Gaeta
 DESCRIPTION:In trasferta\nRisultato: CUS Cassino Gaeta U16F 7 – 39 HC Fon
- di (FINE)\nCalendario completo: https://sharkencode80.github.io/HC_Fondi_2
- 6_27/
+ di U16F (FINE)\nCalendario completo: https://sharkencode80.github.io/HC_Fo
+ ndi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:interna-hc-fondi-u16f-hc-fondi-u18f-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
-DTSTART;TZID=Europe/Rome:20261206T120000
-DTEND;TZID=Europe/Rome:20261206T132000
-SUMMARY:Gara interna · HC Fondi U16F – HC Fondi U18F
+UID:20261206-1200-interna-hcf16-hcf18-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
+DTSTART;TZID=Europe/Rome:20261215T180000
+DTEND;TZID=Europe/Rome:20261215T191000
+SUMMARY:U16-18 F · HC Fondi U16F – HC Fondi U18F
 LOCATION:Fondi Palasport - Fondi
 DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
  C_Fondi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:Gara interna
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-asd-handball-flavioni-u16f-hc-fondi-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20261218-1530-u16f-fla-hcf-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20261218T153000
-DTEND;TZID=Europe/Rome:20261218T165000
-SUMMARY:U16 F · ASD Handball Flavioni U16F – HC Fondi
+DTEND;TZID=Europe/Rome:20261218T164000
+SUMMARY:U16-18 F · ASD Handball Flavioni U16F – HC Fondi U16F
 LOCATION:Palazzetto dello Sport - Civitavecchia
 DESCRIPTION:In trasferta\nCalendario completo: https://sharkencode80.github
  .io/HC_Fondi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-hc-fondi-cus-cassino-gaeta-u16f-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270110-1000-u16f-hcf-gae-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20270110T100000
-DTEND;TZID=Europe/Rome:20270110T112000
-SUMMARY:U16 F · HC Fondi – CUS Cassino Gaeta U16F
+DTEND;TZID=Europe/Rome:20270110T111000
+SUMMARY:U16-18 F · HC Fondi U16F – CUS Cassino Gaeta U16F
 LOCATION:Fondi Palasport - Fondi
 DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
  C_Fondi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-pdo-handball-salerno-1985-u16f-hc-fondi-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270117-1100-u16f-pdo-hcf-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20270117T110000
-DTEND;TZID=Europe/Rome:20270117T122000
-SUMMARY:U16 F · PDO Handball Salerno 1985 U16F – HC Fondi
+DTEND;TZID=Europe/Rome:20270117T121000
+SUMMARY:U16-18 F · PDO Handball Salerno 1985 U16F – HC Fondi U16F
 LOCATION:Palestra Palumbo - Salerno
 DESCRIPTION:In trasferta\nCalendario completo: https://sharkencode80.github
  .io/HC_Fondi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-hc-fondi-asd-handball-flavioni-u18f-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270218-1800-u16f-hcf-fla-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20270218T180000
-DTEND;TZID=Europe/Rome:20270218T192000
-SUMMARY:U16 F · HC Fondi – ASD Handball Flavioni U18F
+DTEND;TZID=Europe/Rome:20270218T191000
+SUMMARY:U16-18 F · HC Fondi U16F – ASD Handball Flavioni U18F
 LOCATION:Fondi Palasport - Fondi
 DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
  C_Fondi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:interna-hc-fondi-u18f-hc-fondi-u16f-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270223-1800-interna-hcf18-hcf16-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20270223T180000
-DTEND;TZID=Europe/Rome:20270223T192000
-SUMMARY:Gara interna · HC Fondi U18F – HC Fondi U16F
+DTEND;TZID=Europe/Rome:20270223T191000
+SUMMARY:U16-18 F · HC Fondi U18F – HC Fondi U16F
 LOCATION:Fondi Palasport - Fondi
 DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
  C_Fondi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:Gara interna
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-hc-fondi-asd-handball-flavioni-u16f-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270307-1200-u16f-hcf-fla-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;TZID=Europe/Rome:20270307T120000
-DTEND;TZID=Europe/Rome:20270307T132000
-SUMMARY:U16 F · HC Fondi – ASD Handball Flavioni U16F
+DTEND;TZID=Europe/Rome:20270307T131000
+SUMMARY:U16-18 F · HC Fondi U16F – ASD Handball Flavioni U16F
 LOCATION:Fondi Palasport - Fondi
 DESCRIPTION:In casa\nCalendario completo: https://sharkencode80.github.io/H
  C_Fondi_26_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-finali-u16-20270526-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270526-u16f-finali-u16-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
 TRANSP:TRANSPARENT
-SUMMARY:U16 F · Finali U16
+SUMMARY:U16-18 F · Finali U16
 DESCRIPTION:Calendario completo: https://sharkencode80.github.io/HC_Fondi_2
  6_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-finali-u16-20270527-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270527-u16f-finali-u16-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270528
 TRANSP:TRANSPARENT
-SUMMARY:U16 F · Finali U16
+SUMMARY:U16-18 F · Finali U16
 DESCRIPTION:Calendario completo: https://sharkencode80.github.io/HC_Fondi_2
  6_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-finali-u16-20270528-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270528-u16f-finali-u16-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
 TRANSP:TRANSPARENT
-SUMMARY:U16 F · Finali U16
+SUMMARY:U16-18 F · Finali U16
 DESCRIPTION:Calendario completo: https://sharkencode80.github.io/HC_Fondi_2
  6_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-finali-u16-20270529-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270529-u16f-finali-u16-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
 TRANSP:TRANSPARENT
-SUMMARY:U16 F · Finali U16
+SUMMARY:U16-18 F · Finali U16
 DESCRIPTION:Calendario completo: https://sharkencode80.github.io/HC_Fondi_2
  6_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 BEGIN:VEVENT
-UID:u16f-finali-u16-20270530-u16f@hcfondi2627
-DTSTAMP:20261130T185400Z
+UID:20270530-u16f-finali-u16-u16f@hcfondi2627
+DTSTAMP:20261203T204100Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 TRANSP:TRANSPARENT
-SUMMARY:U16 F · Finali U16
+SUMMARY:U16-18 F · Finali U16
 DESCRIPTION:Calendario completo: https://sharkencode80.github.io/HC_Fondi_2
  6_27/
 URL:https://sharkencode80.github.io/HC_Fondi_26_27/
-CATEGORIES:U16 F
+CATEGORIES:U16-18 F
 END:VEVENT
 END:VCALENDAR

@@ -2,7 +2,7 @@
    TEMA SCURO — sfondo antracite, ideale la sera o con il telefono in
    modalità notte. Le categorie usano colori più luminosi.
    ========================================================================== */
-@import url("base.css?v=2.9.2");
+@import url("base.css?v=2.10.0");
 
 :root{
   --bg:#0E1420;
@@ -23,11 +23,11 @@
 
   --serieb:#4ADE80;  --serieb-t:#14321F;
   --u18f:#F472B6;    --u18f-t:#3A1A2B;
-  --u16f:#60A5FA;    --u16f-t:#16253F;
+  --u16f:var(--u18f); --u16f-t:var(--u18f-t);
   --u16m:#FBBF24;    --u16m-t:#3A2C10;
   --u14:#A78BFA;     --u14-t:#261D40;
   --u14m:#A3E635;    --u14m-t:#25300F;
-  --interna:#2DD4BF; --interna-t:#123330;
+  --interna:var(--u18f); --interna-t:var(--u18f-t);
   --sel:#94A3B8;     --sel-t:#242C3A;
 
   --today:#FACC15;
